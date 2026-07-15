@@ -1,0 +1,253 @@
+{%- comment -%}
+  Renders a product variant table with quick add to cart functionality
+  Uses: product, section_id
+{%- endcomment -%}
+
+{{ 'product-variant-table.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mhi-cart-add.js' | asset_url }}" defer="defer"></script>
+
+<div class="variant-table-wrapper" data-section-id="{{ section_id }}">
+  <table class="variant-table">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Options</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for variant in product.variants -%}
+        <tr
+          class="variant-row"
+          data-variant-id="{{ variant.id }}"
+          data-product-id="{{ product.id }}"
+          data-sku="{{ variant.sku }}"
+        >
+          <td class="variant-cell variant-image-cell">
+            {% if variant.featured_image %}
+              <img
+                src="{{ variant.featured_image | image_url: width: 80 }}"
+                alt="{{ variant.title }}"
+                class="variant-image-large"
+                data-variant-id="{{ variant.id }}"
+                height="80"
+                width="80"
+                data-main-image="{{ variant.featured_image | image_url: width: 500 }}"
+              >
+            {% else %}
+              <img
+                src="{{ product.featured_image | image_url: width: 80 }}"
+                alt="{{ product.title }}"
+                class="variant-image-large"
+                height="80"
+                width="80"
+                data-variant-id="{{ variant.id }}"
+                data-main-image="{{ product.featured_image | image_url: width: 500 }}"
+              >
+            {% endif %}
+          </td>
+          <td class="variant-cell variant-title custom-mhi-variant-title">
+            <span class="variant-name">{{ variant.title }}</span>
+            <span class="variant-name">{{ variant.sku }}</span>
+          </td>
+          <td class="variant-cell variant-price">
+            {%- if variant.compare_at_price > variant.price -%}
+              <span class="price-original" style="text-decoration: line-through;">
+                {{- variant.compare_at_price | money -}}
+              </span>
+              <span class="price-sale">{{ variant.price | money }}</span>
+            {%- else -%}
+              <span class="price">{{ variant.price | money }}</span>
+            {%- endif -%}
+          </td>
+          <td class="variant-cell variant-stock">
+            {%- if variant.available -%}
+              {%- if variant.inventory_quantity > 50 -%}
+                <div class="mhi-stock">
+                  <span class="stock-badge in-stock"></span>
+                  <span>
+                    {%- if variant.inventory_quantity > 100 -%}
+                      100+
+                    {%- else -%}
+                      {{ variant.inventory_quantity }}
+                    {%- endif -%}
+                  </span>
+                </div>
+              {%- else -%}
+                <div class="mhi-stock">
+                  <span class="stock-badge low-stock"></span>
+                  <span>{{ variant.inventory_quantity }}</span>
+                </div>
+              {%- endif -%}
+            {%- else -%}
+              <div class="mhi-stock">
+                <span class="stock-badge out-of-stock"></span>
+                <span>Out of stock</span>
+              </div>
+            {%- endif -%}
+          </td>
+
+          <td class="variant-cell variant-action">
+            <div class="cell-inner">
+              <div class="quantity-selector" data-variant-id="{{ variant.id }}">
+                <button
+                  class="qty-btn qty-minus"
+                  type="button"
+                  data-action="decrease"
+                  {%- unless variant.available %}
+                    disabled
+                  {%- endunless %}
+                >
+                  −
+                </button>
+                <input
+                  type="number"
+                  class="qty-input"
+                  value="0"
+                  min="0"
+                  data-variant-id="{{ variant.id }}"
+                  {%- unless variant.available %}
+                    disabled
+                  {%- endunless %}
+                >
+                <button
+                  class="qty-btn qty-plus"
+                  type="button"
+                  data-action="increase"
+                  {%- unless variant.available %}
+                    disabled
+                  {%- endunless %}
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+
+  <div class="bulk-add-wrapper">
+    <p class="bulk-add-error" id="BulkAddError-{{ section_id }}" hidden></p>
+    <button
+      type="button"
+      class="bulk-add-btn button button--primary button--full-width mhi-custom-width-btn"
+      id="BulkAddBtn-{{ section_id }}"
+      {% unless product.available %}
+        disabled
+      {% endunless %}
+    >
+      <span
+        class="bulk-add-label"
+      >
+        {%- if product.available -%}
+          Add to Cart
+        {%- else -%}
+          Sold Out
+        {%- endif -%}
+      </span>
+      {%- render 'loading-spinner' -%}
+    </button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Cursor/infinite-scroll pagination injects new cards via importNode, whose
+    // inline script tags never execute. So we can NOT scope listeners per
+    // wrapper/section here. Instead attach ONE set of delegated listeners on the
+    // document (guarded so it only runs once no matter how many times this
+    // snippet is rendered). This works for existing AND newly loaded cards.
+    if (window.__mhiVariantTableInit) return;
+    window.__mhiVariantTableInit = true;
+
+    function setLoading(bulkBtn, on) {
+      var spinner = bulkBtn.querySelector('.loading__spinner');
+      if (on) {
+        bulkBtn.setAttribute('aria-disabled', 'true');
+        bulkBtn.classList.add('loading');
+        if (spinner) spinner.classList.remove('hidden');
+      } else {
+        bulkBtn.removeAttribute('aria-disabled');
+        bulkBtn.classList.remove('loading');
+        if (spinner) spinner.classList.add('hidden');
+      }
+    }
+
+    function showError(errorBox, msg) {
+      if (!errorBox) return;
+      errorBox.textContent = msg;
+      errorBox.removeAttribute('hidden');
+    }
+
+    function clearError(errorBox) {
+      if (!errorBox) return;
+      errorBox.setAttribute('hidden', '');
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!e.target || !e.target.closest) return;
+
+      // ---- Qty +/- buttons ----
+      var qtyBtn = e.target.closest('.qty-btn');
+      if (qtyBtn && !qtyBtn.disabled) {
+        var selector = qtyBtn.closest('.quantity-selector');
+        if (!selector) return;
+        var qtyInput = selector.querySelector('.qty-input');
+        if (!qtyInput) return;
+        var val = parseInt(qtyInput.value, 10) || 0;
+
+        if (qtyBtn.classList.contains('qty-plus')) {
+          qtyInput.value = val + 1;
+        } else if (qtyBtn.classList.contains('qty-minus')) {
+          qtyInput.value = Math.max(0, val - 1);
+        }
+
+        qtyInput.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      }
+
+      // ---- Bulk Add to Cart ----
+      var bulkBtn = e.target.closest('.bulk-add-btn');
+      if (!bulkBtn || bulkBtn.disabled) return;
+
+      // Resolve the wrapper + error box relative to THIS button (not by id),
+      // so it works for every card independently.
+      var wrapper = bulkBtn.closest('.variant-table-wrapper');
+      if (!wrapper) return;
+      var errorBox = wrapper.querySelector('.bulk-add-error');
+
+      var items = [];
+      wrapper.querySelectorAll('.qty-input').forEach(function (input) {
+        var qty = parseInt(input.value, 10) || 0;
+        if (qty > 0) {
+          items.push({ id: parseInt(input.dataset.variantId, 10), quantity: qty });
+        }
+      });
+
+      if (items.length === 0) {
+        showError(errorBox, 'Please select a quantity for at least one variant.');
+        return;
+      }
+
+      clearError(errorBox);
+      setLoading(bulkBtn, true);
+
+      // Shared helper owns the cart_type (drawer/page/notification) behaviour.
+      MhiCart.add(items, {
+        onError: function (msg) { showError(errorBox, msg); },
+        onSuccess: function () {
+          // Reset all qty inputs after a successful add.
+          wrapper.querySelectorAll('.qty-input').forEach(function (input) {
+            input.value = 0;
+          });
+        },
+      }).finally(function () {
+        setLoading(bulkBtn, false);
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,76 @@
+<ul
+  class="collection-list main-list-collections__grid"
+  role="list"
+>
+  {%- comment %}<locksmith:6221>{%- endcomment %}
+  {%- assign locksmith_2bf4_forloop__size = 0 %}
+  {%- for collection in selected_collections -%}
+    {% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: collection, variable: 'transparent' %}{% endcapture -%}
+    {%- if var == 'true' -%}
+      {%- assign locksmith_2bf4_forloop__size = locksmith_2bf4_forloop__size | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign locksmith_2bf4_forloop__index = null -%}
+  {%- comment %}</locksmith:6221>{%- endcomment %}
+  {%- for collection in selected_collections -%}
+    {%- comment %}<locksmith:3c94>{%- endcomment %}
+    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: collection, variable: 'transparent' %}{% endcapture -%}
+    {%- if var == 'true' -%}
+      {%- if locksmith_2bf4_forloop__index == null -%}
+        {%- assign locksmith_2bf4_forloop__index = 1 -%}
+        {%- assign locksmith_2bf4_forloop__index0 = 0 -%}
+      {%- else -%}
+        {%- assign locksmith_2bf4_forloop__index = locksmith_2bf4_forloop__index | plus: 1 -%}
+        {%- assign locksmith_2bf4_forloop__index0 = locksmith_2bf4_forloop__index0 | plus: 1 -%}
+      {%- endif -%}
+      {%- if locksmith_2bf4_forloop__index == 1 -%}
+        {%- assign locksmith_2bf4_forloop__first = true -%}
+      {%- else -%}
+        {%- assign locksmith_2bf4_forloop__first = false -%}
+      {%- endif -%}
+      {%- if locksmith_2bf4_forloop__index == locksmith_2bf4_forloop__size -%}
+        {%- assign locksmith_2bf4_forloop__last = true -%}
+      {%- else -%}
+        {%- assign locksmith_2bf4_forloop__last = false -%}
+      {%- endif -%}
+      {%- assign locksmith_2bf4_forloop__rindex = locksmith_2bf4_forloop__size
+        | minus: locksmith_2bf4_forloop__index
+        | minus: 1
+      -%}
+      {%- assign locksmith_2bf4_forloop__rindex0 = locksmith_2bf4_forloop__size
+        | minus: locksmith_2bf4_forloop__index0
+        | minus: 1
+      -%}
+    {%- else -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- comment %}</locksmith:3c94>{%- endcomment %}
+    {%- assign card_image = collection.featured_image | default: collection.image -%}
+    {% comment %} {%- assign short_name = collection.title | split: ' ' | first | upcase -%} {% endcomment %}
+    <li
+      class="collection-list__item main-list-collections__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+      {% if settings.animations_reveal_on_scroll %}
+        data-cascade
+        style="--animation-order: {{ locksmith_2bf4_forloop__index }};"
+      {% endif %}
+    >
+      <a
+        href="{{ collection.url }}"
+        class="main-list-collections__card"
+        {% if card_image != blank %}
+          style="--card-bg: url('{{ card_image | image_url: width: 900 }}');"
+        {% endif %}
+      >
+        <span class="main-list-collections__overlay"></span>
+        <span class="main-list-collections__content">
+          {% comment %} <span class="main-list-collections__abbr">{{ short_name }}</span> {% endcomment %}
+          {% comment %} <span class="main-list-collections__title">{{ collection.title }}</span> {% endcomment %}
+          <span class="main-list-collections__count">
+            {{- collection.products_count -}}
+            <span class="pd">{{- 'products' -}}</span>
+          </span>
+        </span>
+      </a>
+    </li>
+  {%- endfor -%}
+</ul>

@@ -1,0 +1,373 @@
+{%- style -%}
+  .tbd-section {
+    padding: clamp(2.4rem, 4vw, 2rem) 0;
+  }
+
+  .tbd-top {
+    background: var(--color-bg-card);
+    text-align: center;
+    padding: 20px 32px;
+  }
+
+  .tbd-kicker {
+    font-family: var(--ff-d);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+    margin-top: 0px;
+    margin-bottom: 14px;
+  }
+  .animation-scroll {
+    width: 100%;
+  }
+
+  .tbd-logos {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .tbd-logos span {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-900);
+    font-size: 16px;
+    color: var(--color-text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.55;
+    transition: 0.3s;
+  }
+  .tbd-logos span:hover {
+    opacity: 1;
+    color: var(--color-text-main);
+  }
+
+  .value-props {
+    margin-top: 0px;
+    display: grid;
+    grid-template-columns: repeat(var(--value-prop-cols, 4), minmax(0, 1fr));
+    gap: 1px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 42px rgba(17, 24, 39, 0.1);
+    margin-top: 50px;
+  }
+
+  .vp {
+    position: relative;
+    background: #ffffff;
+    text-align: center;
+    padding: 32px 24px;
+    transition: background 0.35s ease;
+  }
+
+  .vp:hover {
+    background: var(--stone-50, #f5f4f1);
+  }
+
+  .vp::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    border-radius: 2px;
+    transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .vp:hover::after {
+    width: 60%;
+  }
+
+  .vp:nth-child(1)::after {
+    background: var(--green-500, #22c55e);
+  }
+  .vp:nth-child(2)::after {
+    background: var(--fire-500, #f97316);
+  }
+  .vp:nth-child(3)::after {
+    background: var(--indica-500, #6366f1);
+  }
+  .vp:nth-child(4)::after {
+    background: var(--sativa-500, #84cc16);
+  }
+
+  .vi {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 2.1rem;
+    line-height: 1;
+    background: #f4f4f5;
+  }
+
+  .vp:nth-child(1) .vi {
+    background: rgba(34, 197, 94, 0.12);
+  }
+  .vp:nth-child(2) .vi {
+    background: rgba(249, 115, 22, 0.14);
+  }
+  .vp:nth-child(3) .vi {
+    background: rgba(99, 102, 241, 0.12);
+  }
+  .vp:nth-child(4) .vi {
+    background: rgba(132, 204, 22, 0.14);
+  }
+
+  .vt {
+    margin: 0;
+    font-family: var(--ff-d);
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: #242424;
+  }
+
+  .vd {
+    margin: 1.2rem 0 0;
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: #6b7280;
+  }
+
+  @media screen and (max-width: 990px) {
+    .tbd-logos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 0.8rem;
+    }
+
+    .value-props {
+      grid-template-columns: repeat(var(--value-prop-cols-tablet, 2), minmax(0, 1fr));
+      margin-top: 40px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .tbd-top {
+      padding: 1.4rem 1.2rem 1.6rem;
+    }
+
+    .tbd-kicker {
+      font-size: 1.05rem;
+      letter-spacing: 0.14rem;
+    }
+
+    .tbd-logos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+
+    .value-props {
+      grid-template-columns: 1fr;
+      border-radius: 18px;
+      margin-top: 1.6rem;
+      margin-top: 30px;
+    }
+
+    .vp {
+      padding: 24px 18px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="tbd-section" id="trusted-by-{{ section.id }}">
+  <div class="tbd-top">
+    <p class="tbd-kicker">{{ section.settings.kicker | escape }}</p>
+    <div class="animation-scroll" data-marquee data-marquee-factor="3.2" data-marquee-duplicate="5">
+      <div class="tbd-logos" role="list" aria-label="Trusted brands" data-marquee-track>
+        {%- assign brand_blocks = section.blocks | where: 'type', 'brand' -%}
+        {%- assign has_brand_blocks = false -%}
+
+        {%- for block in brand_blocks -%}
+          {%- comment %}<locksmith:47ef>{%- endcomment %}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block, variable: 'transparent' %}{% endcapture -%}
+          {%- if var == 'true' %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:47ef>{%- endcomment %}
+          {%- assign has_brand_blocks = true -%}
+          {% comment %} <span role="listitem" {{ block.shopify_attributes }}>{{ block.settings.name | escape }}</span> {% endcomment %}
+
+          {% if block.settings.dispensaries_logo != blank %}
+            <img
+              src="{{ block.settings.dispensaries_logo | image_url }}"
+              width="{{ block.settings.logo_width }}"
+              height="{{ block.settings.logo_height }}"
+              loading="lazy"
+              alt="logo"
+              style="object-fit: contain;"
+            >
+          {% else %}
+            <div style="width: {{ block.settings.logo_width }}px; height: {{ block.settings.logo_height }}px;">
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+          {% endif %}
+        {%- endfor -%}
+
+        {%- unless has_brand_blocks -%}
+          <span role="listitem">Curaleaf</span>
+          <span role="listitem">Green Thumb</span>
+          <span role="listitem">Trulieve</span>
+          <span role="listitem">Columbia Care</span>
+          <span role="listitem">Cresco Labs</span>
+          <span role="listitem">MedMen</span>
+        {%- endunless -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="page-width">
+    {%- assign value_prop_blocks = section.blocks | where: 'type', 'value_prop' -%}
+    {%- assign value_prop_count = value_prop_blocks.size -%}
+    {%- if value_prop_count == 0 -%}
+      {%- assign value_prop_count = 4 -%}
+    {%- endif -%}
+    {%- assign value_prop_cols_tablet = value_prop_count -%}
+    {%- if value_prop_cols_tablet > 2 -%}
+      {%- assign value_prop_cols_tablet = 2 -%}
+    {%- endif -%}
+
+    {%- if section.settings.show_value_props -%}
+      <div
+        class="value-props"
+        role="list"
+        style="--value-prop-cols: {{ value_prop_count }}; --value-prop-cols-tablet: {{ value_prop_cols_tablet }};"
+      >
+        {%- assign has_value_prop_blocks = false -%}
+        {%- for block in value_prop_blocks -%}
+          {%- comment %}<locksmith:2480>{%- endcomment %}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block, variable: 'transparent' %}{% endcapture -%}
+          {%- if var == 'true' %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:2480>{%- endcomment %}
+          {%- assign has_value_prop_blocks = true -%}
+
+          {% render 'trusted-by-value-prop-mhi', block: block %}
+        {%- endfor -%}
+
+        {%- unless has_value_prop_blocks -%}
+          <article class="vp" role="listitem">
+            <div class="vi" aria-hidden="true">⚡</div>
+            <h3 class="vt">Lightning Ordering</h3>
+            <p class="vd">
+              Quick-add from any page. Saved shopping lists. One-click reorder from past orders. Built for speed.
+            </p>
+          </article>
+          <article class="vp" role="listitem">
+            <div class="vi" aria-hidden="true">🧾</div>
+            <h3 class="vt">Tax Aware Checkout</h3>
+            <p class="vd">
+              State-ready taxes and compliance details handled at checkout for smoother order processing.
+            </p>
+          </article>
+          <article class="vp" role="listitem">
+            <div class="vi" aria-hidden="true">📦</div>
+            <h3 class="vt">Fast Fulfillment</h3>
+            <p class="vd">Inventory-aware cart flows help staff fulfill orders quickly and reduce picking mistakes.</p>
+          </article>
+          <article class="vp" role="listitem">
+            <div class="vi" aria-hidden="true">🤝</div>
+            <h3 class="vt">Built For Teams</h3>
+            <p class="vd">
+              Designed for budtenders, buyers, and managers with practical controls for daily operations.
+            </p>
+          </article>
+        {%- endunless -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% render 'marquee-scroll' %}
+
+{% schema %}
+{
+  "name": "Trusted By Dispensaries",
+  "tag": "section",
+  "class": "section trusted-by-dispensaries",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Top label",
+      "default": "Trusted by dispensaries & MSOs coast to coast"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_value_props",
+      "label": "Show value props",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "dispensaries logo",
+      "limit": 46,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "dispensaries_logo",
+          "label": "Dispensaries logo"
+        },
+        {
+          "type": "range",
+          "id": "logo_width",
+          "label": "Logo width (px)",
+          "min": 20,
+          "max": 300,
+          "step": 10,
+          "default": 120
+        },
+        {
+          "type": "range",
+          "id": "logo_height",
+          "label": "Logo height (px)",
+          "min": 20,
+          "max": 200,
+          "step": 10,
+          "default": 100
+        }
+        // {
+        // 	"type": "text",
+        // 	"id": "name",
+        // 	"label": "Brand name",
+        // 	"default": "Curaleaf"
+        // }
+      ]
+    },
+    {
+      "type": "value_prop",
+      "name": "Value prop",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon",
+          "default": "⚡"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Lightning Ordering"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Quick-add from any page. Saved shopping lists. One-click reorder from past orders. Built for speed."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

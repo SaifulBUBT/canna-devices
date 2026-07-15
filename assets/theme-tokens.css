@@ -1,0 +1,86 @@
+:root {
+  /* =========================
+     HYBRID / BRAND GREEN
+     ========================= */
+  --green-900: #064E3B;
+  --green-800: #065F46;
+  --green-700: #047857;
+  --green-600: #059669;
+  --green-500: #10B981;
+  --green-400: #34D399;
+  --green-300: #6EE7B7;
+  --green-200: #A7F3D0;
+  --green-100: #D1FAE5;
+  --green-50: #ECFDF5;
+
+  /* =========================
+     INDICA / PURPLE
+     ========================= */
+  --indica-900: #3B0764;
+  --indica-700: #6D28D9;
+  --indica-600: #7C3AED;
+  --indica-500: #8B5CF6;
+  --indica-400: #A78BFA;
+  --indica-100: #EDE9FE;
+  --indica-50: #F5F3FF;
+  --indica-200: #DDD6FE;
+
+
+  /* =========================
+     SATIVA / GOLD-AMBER
+     ========================= */
+  --sativa-700: #B45309;
+  --sativa-500: #F59E0B;
+  --sativa-400: #FBBF24;
+  --sativa-100: #FEF3C7;
+  --sativa-50: #FFFBEB;
+
+  /* =========================
+     FIRE / ORANGE
+     ========================= */
+  --fire-700: #C2410C;
+  --fire-600: #EA580C;
+  --fire-500: #F97316;
+  --fire-400: #FB923C;
+  --fire-50: #FFF7ED;
+
+  /* =========================
+     NEUTRALS / WARM WHITES
+     ========================= */
+  --cream: #FFFCF7;
+  --white: #FFFFFF;
+  --warm-50: #FFF9F0;
+
+  --stone-900: #1C1917;
+  --stone-700: #44403C;
+  --stone-500: #78716C;
+  --stone-400: #A8A29E;
+  --stone-200: #E7E5E4;
+  --stone-50: #FAFAF9;
+
+  /* border */
+
+  --border-md: #0000000F;
+
+  /* =========================
+     SEMANTIC / ALIAS TOKENS
+     ========================= */
+  --color-brand-primary: var(--green-600);
+  --color-brand-primary-dark: var(--green-700);
+  --color-brand-primary-hover: var(--green-500);
+  --color-brand-soft: var(--green-50);
+  --color-brand-border: var(--green-200);
+
+  --color-bg-page: var(--cream);
+  --color-bg-card: var(--white);
+  --color-bg-soft: var(--warm-50);
+
+  --color-text-main: var(--stone-900);
+  --text-primary:var(--stone-900);
+  --color-text-body: var(--stone-700);
+  --color-text-muted: var(--stone-500);
+  --color-text-dim: var(--stone-400);
+
+  --color-border: var(--stone-200);
+  --color-surface-muted: var(--stone-50);
+}

@@ -1,0 +1,282 @@
+<style>
+  .tb {
+    padding: clamp(2.4rem, 4vw, 2rem) 0;
+  }
+
+  .tb__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.6rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .tb__kicker {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-700);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--fire-500, #f97316);
+    margin: 0 0 0.6rem;
+  }
+
+  .tb__title {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-900);
+    font-size: 32px;
+    color: var(--color-text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .tb__view-all {
+    text-decoration: none;
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-700);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--fire-500, #f97316);
+  }
+
+  .left_to_right_logo_list,
+  .right_to_left_logo_list {
+    background-color: var(--fire-500, #f97316);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .left_to_right_logo_list {
+    padding: 8px 0px 4px 0px;
+  }
+
+  .right_to_left_logo_list {
+    padding: 4px 0px 8px 0px;
+  }
+
+  .left_to_right_list,
+  .right_to_left_list {
+    margin: 0;
+    padding-inline: 0;
+    list-style: none;
+  }
+
+  .left_to_right_list li,
+  .right_to_left_list li {
+    width: 218px;
+    height: 218px;
+    display: flex;
+    align-items: center;
+  }
+
+  .left_to_right_list li a,
+  .right_to_left_list li a {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: pointer;
+  }
+
+  .left_to_right_list li img,
+  .right_to_left_list li img {
+    width: 100%;
+    height: auto;
+    background: #ffffff;
+    border-radius: 16px;
+    cursor: pointer;
+  }
+
+  .tb-logo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #ffffff;
+    border-radius: 2px;
+    color: #9ca3af;
+  }
+
+  @media (max-width: 768px) {
+    .left_to_right_list li,
+    .right_to_left_list li {
+      width: 188px;
+      height: 188px;
+    }
+
+    .left_to_right_logo_list,
+    .right_to_left_logo_list {
+      gap: 6px;
+    }
+    .left_to_right_logo_list {
+      padding: 6px 0px 3px 0px;
+    }
+
+    .right_to_left_logo_list {
+      padding: 3px 0px 6px 0px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .tb__head {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-bottom: 1.6rem;
+    }
+
+    .tb__view-all {
+      font-size: 1.4rem;
+    }
+  }
+</style>
+
+<section class="tb" id="top-brand-{{ section.id }}">
+  <div class="page-width">
+    <div class="tb__head">
+      <div>
+        {%- if section.settings.kicker != blank -%}
+          <p class="tb__kicker">{{ section.settings.kicker | escape }}</p>
+        {%- endif -%}
+        <h2 class="tb__title">{{ section.settings.heading | escape }}</h2>
+      </div>
+
+      {%- if section.settings.view_all_label != blank and section.settings.view_all_link != blank -%}
+        <a class="tb__view-all" href="{{ section.settings.view_all_link }}">
+          {{- section.settings.view_all_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+    <div
+      class="left_to_right_logo"
+      data-marquee
+      data-marquee-direction="reverse"
+      data-marquee-factor="3.2"
+      data-marquee-duplicate="5"
+    >
+      <ul class="left_to_right_list left_to_right_logo_list " data-marquee-track>
+        {%- assign has_left_logo = false -%}
+        {%- for block in section.blocks -%}
+          {%- comment %}<locksmith:4063>{%- endcomment %}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture -%}
+          {%- if var == 'true' %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:4063>{%- endcomment %}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture -%}
+          {%- if var == 'true' %}{% else %}{% continue %}{% endif -%}
+          {%- if block.type == 'left_logo' -%}
+            {%- assign has_left_logo = true -%}
+            {% render 'top-brand-logo-item-mhi', block: block %}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if has_left_logo == false -%}
+          {%- for i in (1..4) -%}
+            <li>
+              {{ 'image' | placeholder_svg_tag: 'tb-logo-placeholder' }}
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+
+    <div class="right_to_left_logo" data-marquee data-marquee-factor="3.2" data-marquee-duplicate="5">
+      <ul class="right_to_left_list right_to_left_logo_list " data-marquee-track>
+        {%- assign has_right_logo = false -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'right_logo' -%}
+            {%- assign has_right_logo = true -%}
+            {% render 'top-brand-logo-item-mhi', block: block %}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if has_right_logo == false -%}
+          {%- for i in (1..4) -%}
+            <li>
+              {{ 'image' | placeholder_svg_tag: 'tb-logo-placeholder' }}
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% render 'marquee-scroll' %}
+
+{% schema %}
+{
+  "name": "Top brands",
+  "tag": "section",
+  "class": "section top-brand",
+  "max_blocks": 40,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Our Partners"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Top Brands"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View All ->"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "left_logo",
+      "name": "First row logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_image",
+          "label": "Logo image"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection link"
+        }
+      ]
+    },
+    {
+      "type": "right_logo",
+      "name": "Second row logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_image",
+          "label": "Logo image"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Top brands",
+      "blocks": [{ "type": "left_logo" }, { "type": "right_logo" }]
+    }
+  ]
+}
+{% endschema %}

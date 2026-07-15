@@ -1,0 +1,58 @@
+{%- comment -%}
+  Reusable marquee/logo scroll animation.
+
+  Usage in markup:
+    <div class="some-wrapper" data-marquee data-marquee-factor="3.2" data-marquee-duplicate="5">
+      <ul class="some-track" data-marquee-track>
+        ...items...
+      </ul>
+    </div>
+
+  - data-marquee           required on the wrapper element
+  - data-marquee-track     required on the inner element whose children get duplicated
+  - data-marquee-factor    optional, seconds per item (default 3.2)
+  - data-marquee-duplicate optional, number of times to clone the item set (default 5)
+
+  The wrapper receives data-animated="true" and a --_animation-duration CSS var.
+  Animation mechanics (keyframes, direction, scroll distance, pause-on-hover)
+  live in the shared assets/marquee-scroll.css.
+{%- endcomment -%}
+{{ 'marquee-scroll.css' | asset_url | stylesheet_tag }}
+<script>
+  (function () {
+    function initMarquees() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      document.querySelectorAll('[data-marquee]').forEach((marquee) => {
+        const track = marquee.querySelector('[data-marquee-track]');
+        if (!track || track.dataset.marqueeReady === 'true') return;
+        track.dataset.marqueeReady = 'true';
+
+        marquee.setAttribute('data-animated', 'true');
+
+        const items = Array.from(track.children);
+        const duplications = parseInt(marquee.dataset.marqueeDuplicate || '5', 10);
+
+        for (let i = 0; i < duplications; i++) {
+          items.forEach((item) => {
+            const clone = item.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            track.appendChild(clone);
+          });
+        }
+
+        const factor = parseFloat(marquee.dataset.marqueeFactor || '3.2');
+        const total = track.children.length;
+        if (total > 0) {
+          marquee.style.setProperty('--_animation-duration', `${factor * total}s`);
+        }
+      });
+    }
+
+    if (document.readyState !== 'loading') {
+      initMarquees();
+    } else {
+      document.addEventListener('DOMContentLoaded', initMarquees);
+    }
+  })();
+</script>

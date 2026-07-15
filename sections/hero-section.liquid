@@ -1,0 +1,678 @@
+{%- liquid
+  assign eyebrow_text = section.settings.eyebrow_text | default: 'Built for Dispensaries Nationwide'
+  assign hero_title = section.settings.hero_title | default: "Your Dispensary's<br>One-Stop Source for"
+  assign hero_highlight = section.settings.hero_highlight | default: 'Premium Accessories'
+  assign hero_description = section.settings.hero_description | default: '500+ wholesale products. American-made glass. Dedicated account reps who know your store by name. Apply today - most accounts approved same day.'
+
+  assign show_primary_cta = section.settings.show_primary_cta
+  assign cta_primary_label = section.settings.primary_button_label | default: 'Apply for Wholesale'
+  assign cta_primary_link = section.settings.primary_button_link | default: routes.root_url
+
+  assign show_secondary_cta = section.settings.show_secondary_cta
+  assign cta_secondary_label = section.settings.secondary_button_label | default: 'Existing Customer? Login'
+  assign cta_secondary_link = section.settings.secondary_button_link | default: routes.account_login_url
+
+  assign show_proof_row_1 = section.settings.show_proof_row_1
+  assign show_proof_row_2 = section.settings.show_proof_row_2
+-%}
+
+{%- style -%}
+  .mhi-hero {
+    /* background: linear-gradient(155deg, var(--cream), var(--green-50) 35%, var(--sativa-50) 65%, var(--fire-50) 100%); */
+    padding: clamp(3.2rem, 4.6vw, 5.8rem) 0;
+  }
+
+  .mhi-hero__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4.8rem;
+    align-items: center;
+  }
+
+  .mhi-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 1px solid var(--border-md);
+    padding: 6px 16px;
+    border-radius: var(--r-full);
+    font-family: var(--ff-d);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green-700);
+    box-shadow: var(--sh-xs);
+    margin-bottom: 20px;
+    animation: fu 0.5s ease-out;
+  }
+
+  .mhi-hero__dots {
+    display: inline-flex;
+    gap: 0.4rem;
+  }
+
+  .mhi-hero__dots span {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .mhi-hero__dots span:nth-child(1) {
+    background: var(--indica-500);
+  }
+
+  .mhi-hero__dots span:nth-child(2) {
+    background: var(--green-500);
+  }
+
+  .mhi-hero__dots span:nth-child(3) {
+    background: var(--fire-500);
+  }
+
+  .hero-title {
+    margin: 0 0 16px;
+    font-family: var(--ff-d);
+    font-size: clamp(3.6rem, 5vw, 50px);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--text-hero);
+    max-width: 19ch;
+    animation: fu 0.5s ease-out 0.08s both;
+  }
+
+  .hero-title .g {
+    background: linear-gradient(135deg, var(--green-600), var(--fire-500), var(--sativa-500));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: gs 5s ease infinite;
+  }
+
+  @keyframes gs {
+    0% {
+      background-position: 0 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0 50%;
+    }
+  }
+
+  .mhi-hero__description {
+    font-size: 17px;
+    color: var(--color-text-muted);
+    max-width: 470px;
+    margin-bottom: 28px;
+    line-height: 1.7;
+    animation: fu 0.5s ease-out 0.15s both;
+  }
+
+  .mhi-hero__cta-row {
+    margin-top: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
+
+  .mhi-hero__cta {
+    font-family: var(--ff-d);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    border-radius: var(--r-md);
+    transition: 0.3s;
+    box-shadow: var(--sh-green);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mhi-hero__cta:hover {
+    transform: translateY(-0.3rem);
+  }
+
+  .mhi-hero__cta--primary {
+    color: #ffffff;
+    box-shadow: 0 1.2rem 2.4rem rgba(5, 150, 105, 0.24);
+    background: linear-gradient(135deg, var(--green-600), var(--green-800));
+  }
+
+  .mhi-hero__cta--secondary {
+    color: #ffffff;
+    border: 1px solid rgba(29, 29, 29, 0.12);
+    background: #161412;
+    box-shadow: 0 0.5rem 1.3rem rgba(17, 24, 39, 0.08);
+  }
+
+  .mhi-hero__proof {
+    margin-top: 2.8rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .proof-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: rgba(17, 24, 39, 0.85);
+  }
+
+  .proof-avatars {
+    display: inline-flex;
+    align-items: center;
+  }
+  .placeholder-av {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    margin-left: -0.7rem;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+  }
+  .av {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    margin-left: -0.7rem;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .av:first-child {
+    margin-left: 0;
+  }
+
+  .av:nth-child(1) {
+    background: #14b8a6;
+  }
+  .av:nth-child(2) {
+    background: #f97316;
+  }
+  .av:nth-child(3) {
+    background: #8b5cf6;
+  }
+  .av:nth-child(4) {
+    background: #f59e0b;
+  }
+  .av:nth-child(5) {
+    background: #9ca3af;
+  }
+
+  .proof-row span {
+    color: var(--color-text-main);
+    font-family: var(--ff-b);
+    font-size: 13px;
+    font-weight: var(--fw-brand);
+  }
+
+  /*Hundreds of dispensaries trust (CannaDevices for this)   */
+  .proof-row .proof-muted {
+    color: var(--color-text-muted);
+  }
+
+  .proof-row .proof-prefix {
+    color: var(--text-muted, var(--color-text-muted));
+  }
+
+  .proof-stars {
+    color: var(--sativa-500) !important;
+    letter-spacing: 0.09rem;
+    margin-right: 1rem;
+  }
+
+  .mhi-hero__right {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .mhi-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+
+  .mhi-stat-card {
+    background: var(--white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--r-lg);
+    padding: 20px;
+    box-shadow: var(--sh-sm);
+    transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .mhi-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sh-lg);
+  }
+
+  .st::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green-400), var(--green-500));
+  }
+
+  .st:nth-child(1)::after {
+    background: linear-gradient(90deg, var(--green-400), var(--green-500));
+  }
+
+  .st:nth-child(2)::after {
+    background: linear-gradient(90deg, var(--fire-400), var(--fire-500));
+  }
+
+  .st:nth-child(3)::after {
+    background: linear-gradient(90deg, var(--indica-400), var(--indica-500));
+  }
+
+  .st:nth-child(4)::after {
+    background: linear-gradient(90deg, var(--sativa-400), var(--sativa-500));
+  }
+
+  .st .ico {
+    font-size: 22px;
+    margin-bottom: 8px;
+    display: block;
+    line-height: 1;
+  }
+
+  .mhi-stat-card__kicker {
+    margin: 0;
+    color: rgba(17, 24, 39, 0.55);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07rem;
+    font-weight: 700;
+  }
+
+  .mhi-stat-card__value {
+    font-family: var(--ff-d);
+    font-weight: 900;
+    font-size: 26px;
+    color: var(--text-hero);
+    line-height: 1;
+    margin-bottom: 2px;
+    margin-top: 0;
+  }
+
+  .mhi-stat-card__caption {
+    margin: 0.4rem 0 0;
+    color: rgba(17, 24, 39, 0.45);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07rem;
+    font-weight: 700;
+  }
+
+  /* Homepage Quick Order - SparkLayer cart trigger */
+  .homepage-quick-order-trigger {
+    cursor: pointer;
+  }
+  .homepage-quick-order-trigger input {
+    pointer-events: none;
+  }
+
+  @media screen and (max-width: 1199px) {
+    .mhi-hero__inner {
+      gap: 3rem;
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    .mhi-hero__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .mhi-hero__left {
+      order: 1;
+    }
+
+    .mhi-hero__right {
+      order: 2;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .mhi-hero {
+      padding: 2.8rem 0;
+    }
+
+    .mhi-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .mhi-hero__cta {
+      width: 100%;
+      text-align: center;
+    }
+
+    .mhi-hero__proof-top,
+    .mhi-hero__proof-bottom {
+      font-size: 1.3rem;
+    }
+  }
+{%- endstyle -%}
+
+<section class="mhi-hero" data-hero-section-id="{{ section.id }}">
+  <div class="page-width mhi-hero__inner">
+    <div class="mhi-hero__left">
+      <div class="mhi-hero__eyebrow">
+        <span class="mhi-hero__dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        {{ eyebrow_text | escape }}
+      </div>
+
+      <h1 class="hero-title">
+        {{ hero_title -}}
+        <br>
+        <span class="g">{{ hero_highlight | escape }}</span>
+      </h1>
+
+      <p class="mhi-hero__description">{{ hero_description | escape }}</p>
+
+      {%- if show_primary_cta or show_secondary_cta -%}
+        <div class="mhi-hero__cta-row">
+          {%- if show_primary_cta -%}
+            <a href="{{ cta_primary_link }}" class="mhi-hero__cta mhi-hero__cta--primary">
+              {{- cta_primary_label | escape }}
+
+              <span class="icon-wrap">
+                {{- 'icon-arrow.svg' | inline_asset_content -}}
+              </span>
+            </a>
+          {%- endif -%}
+          {%- if show_secondary_cta -%}
+            <a href="{{ cta_secondary_link }}" class="mhi-hero__cta mhi-hero__cta--secondary">
+              {{- cta_secondary_label | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if show_proof_row_1 or show_proof_row_2 -%}
+        <div class="mhi-hero__proof">
+          {%- if show_proof_row_1 -%}
+            <div class="proof-row">
+              {%- assign dispensaries_alts = false -%}
+
+              <div class="proof-avatars" aria-hidden="true">
+                {%- assign alt_count = 0 -%}
+
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'stat_card_alt' -%}
+                    {%- assign alt_count = alt_count | plus: 1 -%}
+                    {%- assign dispensaries_alts = true -%}
+
+                    {% if block.settings.dispensaries_logo != blank %}
+                      <img
+                        class="av"
+                        src="{{ block.settings.dispensaries_logo | image_url }}"
+                        width="auto"
+                        height="auto"
+                        alt="Dispensary Logo"
+                        style="object-fit: contain;"
+                      >
+                    {% else %}
+                      <span class="placeholder-av"> {{ 'image' | placeholder_svg_tag: 'placeholder-svg av' }}</span>
+                    {% endif %}
+
+                    {%- if alt_count > 3 -%}
+                      <div class="av">50+</div>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+
+              {%- unless dispensaries_alts -%}
+                <div class="proof-avatars" aria-hidden="true">
+                  <div class="av">GL</div>
+                  <div class="av">MH</div>
+                  <div class="av">NW</div>
+                  <div class="av">RX</div>
+                  <div class="av">50+</div>
+                </div>
+              {%- endunless -%}
+              <span>
+                {{- section.settings.proof_row_1_text | default: 'Hundreds of dispensaries trust CannaDevices' -}}
+              </span>
+            </div>
+          {%- endif -%}
+          {%- if show_proof_row_2 -%}
+            <div class="proof-row">
+              <span class="proof-stars">★★★★★</span>
+              <span>
+                {{- section.settings.proof_row_2_text | default: "Rated 4.9/5 - Best wholesale partner we've" -}}
+              </span>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {% comment %}
+      {% assign is_b2b = false %}
+      {% if customer and customer.b2b? %}
+        {% assign is_b2b = true %}
+      {% endif %}
+    {% endcomment %}
+
+    <div class="mhi-hero__right">
+      <div id="inline-container"></div>
+      {% comment %} {% render 'order-by-sku', is_b2b: is_b2b %} {% endcomment %}
+      {% comment %}
+        <div class="mhi-stats">
+          {%- assign has_stat_cards = false -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'stat_card' -%}
+              {%- assign has_stat_cards = true -%}
+              {% render 'hero-stat-card-mhi', block: block %}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- unless has_stat_cards -%}
+            <article class="mhi-stat-card st" role="listitem">
+              <span class="ico">🏛️</span>
+              <p class="mhi-stat-card__value">Est. 2018</p>
+              <p class="mhi-stat-card__caption">Trusted Wholesale Partner</p>
+            </article>
+            <article class="mhi-stat-card st" role="listitem">
+              <span class="ico">📦</span>
+              <p class="mhi-stat-card__value">500+ SKUs</p>
+              <p class="mhi-stat-card__caption">Curated Accessories</p>
+            </article>
+            <article class="mhi-stat-card st" role="listitem">
+              <span class="ico">🚚</span>
+              <p class="mhi-stat-card__value">Fast Shipping</p>
+              <p class="mhi-stat-card__caption">Nationwide Fulfillment</p>
+            </article>
+            <article class="mhi-stat-card st" role="listitem">
+              <span class="ico">🤝</span>
+              <p class="mhi-stat-card__value">Dedicated Reps</p>
+              <p class="mhi-stat-card__caption">Support That Knows Your Store</p>
+            </article>
+          {%- endunless -%}
+        </div>
+      {% endcomment %}
+    </div>
+
+    <!-- SparkLayer Quick Order trigger -->
+    {% comment %} <spark-product-card parent-id="{{ product.id }}"></spark-product-card> {% endcomment %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Hero Section",
+  "tag": "section",
+  "class": "section mhi-hero-section",
+  "max_blocks": 8,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow_text",
+      "label": "Eyebrow text",
+      "default": "Built for Dispensaries Nationwide"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_title",
+      "label": "Hero title markup",
+      "default": "Your Dispensary's<br>One-Stop Source for",
+      "info": "Use markup like <br> for line breaks."
+    },
+    {
+      "type": "text",
+      "id": "hero_highlight",
+      "label": "Hero highlight text",
+      "default": "Premium Accessories",
+      "info": "This text renders inside <span class=\"g\">...</span>."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_description",
+      "label": "Description",
+      "default": "500+ wholesale products. American-made glass. Dedicated account reps who know your store by name. Apply today - most accounts approved same day."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_primary_cta",
+      "label": "Show primary button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Primary button label",
+      "default": "Apply for Wholesale"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_cta",
+      "label": "Show secondary button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label",
+      "default": "Existing Customer? Login"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Proof row 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_proof_row_1",
+      "label": "Show proof row 1",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "proof_row_1_text",
+      "label": "Proof row 1 text",
+      "default": "Hundreds of dispensaries trust CannaDevices"
+    },
+    {
+      "type": "header",
+      "content": "Proof row 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_proof_row_2",
+      "label": "Show proof row 2",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "proof_row_2_text",
+      "label": "Proof row 2 text",
+      "default": "Rated 4.9/5 - \"Best wholesale partner we've had\""
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat_card",
+      "limit": 4,
+      "name": "Stat card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon",
+          "default": "🏛️"
+        },
+        {
+          "type": "text",
+          "id": "feature",
+          "label": "Feature",
+          "default": "EX, Est. 2018"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "EX, Illinois -> Nationwide"
+        }
+      ]
+    },
+    {
+      "type": "stat_card_alt",
+      "name": "Dispensaries (Alt's)",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "dispensaries_logo",
+          "label": "Dispensaries logo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+  // Initialize inline embed after script loads
+  window.onload = function () {
+    Bookings.inlineEmbed({
+      url: 'https://joshpfautz-honeybeeherb2.zohobookings.com/portal-embed#/4318055000001368022',
+      parent: '#inline-container',
+      height: '600px',
+    });
+  };
+</script>

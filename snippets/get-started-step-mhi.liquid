@@ -1,0 +1,19 @@
+<article class="gs__card" role="listitem" {{ block.shopify_attributes }}>
+  <div class="gs__card-top">
+    <span class="gs__badge" aria-hidden="true">{{ block.settings.step_number }}</span>
+    <span class="gs__icon-wrapper" aria-hidden="true">
+      {% case index %}
+        {% when 1 %}
+          <i data-lucide="user" class="gs__icon" aria-hidden="true"></i>
+
+        {% when 2 %}
+          <i data-lucide="shield-check" class="gs__icon" aria-hidden="true"></i>
+
+        {% when 3 %}
+          <i data-lucide="package" class="gs__icon" aria-hidden="true"></i>
+      {% endcase %}
+    </span>
+  </div>
+  <h3 class="gs__card-title">{{ block.settings.title }}</h3>
+  <p class="gs__card-sub">{{ block.settings.caption }}</p>
+</article>

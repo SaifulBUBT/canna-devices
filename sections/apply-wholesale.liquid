@@ -1,0 +1,818 @@
+<!-- Note :
+   - You can modify the font style and form style to suit your website. 
+   - Code lines with comments Do not remove this code are required for the form to work properly, make sure that you do not remove these lines of code. 
+   - The Mandatory check script can modified as to suit your business needs. 
+   - It is important that you test the modified form before going live.-->
+<div id = 'crmWebToEntityForm' class = 'zcwf_lblLeft crmWebToEntityForm' style = 'background-color: white;color: black;max-width: 800px;'>
+	<meta name = 'viewport' content = 'width=device-width, initial-scale=1.0'>
+		<META HTTP-EQUIV = 'content-type' CONTENT = 'text/html;charset=UTF-8'>
+			<script src = 'https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js'>
+		</script>
+		
+
+
+
+
+<style>
+			.wf_customMessageBox{
+				font-family: Arial, Helvetica, sans-serif;
+				color:  #132C14;
+				background:   #F5FAF5;
+				box-shadow: 0 2px 6px 0 rgba(0,0,0,0.25);
+				max-width: 90%;
+				width: max-content;
+				word-break: break-word;
+				z-index: 11000;
+				border-radius: 6px;
+				border: 1px solid  #A9D3AB;
+				min-width: 100px;
+				padding: 10px 15px;
+				display: flex;
+				align-items: center;
+				position: fixed;
+				top: 20px;
+				left: 50%;
+				transform: translate(-50%, 0);
+			}
+			.wf_customCircle{
+				position: relative;
+				background-color:  #12AA67;
+				border-radius: 100%;
+				width: 20px;
+				height: 20px;
+				flex: none;
+				margin-right: 7px;
+			}
+			.wf_customCheckMark{
+				box-sizing: unset !important;
+				position: absolute;
+				transform: rotate(45deg)translate(-50%, -50%);
+				left: 6px;
+				top: 9px;
+				height: 8px;
+				width: 3px;
+				border-bottom: 2px solid  #fff;
+				border-right: 2px solid  #fff;
+			}
+			.wf_customClose{
+				box-sizing: border-box;
+				position: relative;
+				width: 18px;
+				height: 18px;
+			}
+			.wf_customClose::after,
+.wf_customClose::before{
+				content: '';
+				display: block;
+				box-sizing: border-box;
+				position: absolute;
+				width: 12px;
+				height: 1.5px;
+				background:  #616E88;
+				transform: rotate(45deg);
+				border-radius: 5px;
+				top: 8px;
+				left}
+			.wf_customClose::after{
+				transform: rotate(-45deg)}
+		</style>
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		<div class = 'wf_customMessageBox' id = 'wf_splash' style = 'display:none'>
+			<div class = 'wf_customCircle'>
+				<div class = 'wf_customCheckMark'>
+				</div>
+			</div>
+			<span id = 'wf_splash_info'>
+			</span>
+		</p>
+	</div>
+	<form id = 'webform5279830000217780001' name = WebToLeads5279830000217780001 accept-charset = 'UTF-8'>
+		<input type = 'text' style = 'display:none;' name = 'xnQsjsdp' value = '487755e42fdc4f22236f2128ec54221a074ba464ab36620e4045a952fd9a8a47'>
+		</input>
+		<input type = 'hidden' name = 'zc_gad' id = 'zc_gad' value = ''>
+		</input>
+		<input type = 'text' style = 'display:none;' name = 'xmIwtLD' value = '61abb8afb90db284f5964587fd3a5d797087b23c1dfd6f7ed78c5118a23d22ffc4fcdd16f068e72bd31b0e71c6b1274c'>
+		</input>
+		<input type = 'text' style = 'display:none;' name = 'actionType' value = 'TGVhZHM='>
+		</input>
+		<input type = 'text' style = 'display:none;' name = 'returnURL' value = 'null'>
+		</input>
+		<!-- Do not remove this code. -->
+		
+
+
+
+
+
+
+<style>
+			html,body{
+				margin: 0px;
+			}
+			.formsubmit.zcwf_button{
+				color: white !important;
+				background: linear-gradient(135deg, #059669, #047857);
+        
+			}
+			#crmWebToEntityForm.zcwf_lblLeft{
+				width: 100%;
+				padding: 25px;
+				margin: 48px auto 0;
+				box-sizing: border-box;
+			}
+			#crmWebToEntityForm.zcwf_lblLeft *{
+				box-sizing: border-box;
+			}
+			#crmWebToEntityForm {text-align: left;
+			}
+			#crmWebToEntityForm *{
+			direction: ltr;
+			}
+			.zcwf_lblLeft .zcwf_title{
+			word-wrap: break-word;
+			padding: 0px 6px 10px;
+			font-weight: bold }
+			.zcwf_lblLeft.cpT_primaryBtn:hover{
+			background: linear-gradient(#02acff 0,#006be4 100%)no-repeat padding-box !important;
+			box-shadow: 0 -2px 0 0  #0159b9 inset !important;
+			border: 0 !important;
+			color:  #fff !important;
+			outline: 0 !important;
+			}
+			.zcwf_lblLeft .zcwf_col_fld input[ type  = text], input[ type  = password], .zcwf_lblLeft .zcwf_col_fld textarea{
+			width: 100%;
+			border: 1px solid  #c0c6cc !important;
+			resize: vertical;
+			border-radius: 2px;
+			float: left;
+      font-size: 1.5rem;
+      color: #111827;
+      padding: 0.55rem 0.65rem;
+      line-height: 1.25;
+      outline: none;
+      height: 35px;
+			}
+			.zcwf_lblLeft .zcwf_col_lab{
+			width: 30%;
+			word-break: break-word;
+			padding: 0px 6px 0px;
+			margin-right: 10px;
+			margin-top: 5px;
+			float: left;
+			min-height: 1px;
+			}
+			.zcwf_lblLeft .zcwf_col_fld{
+			float: left;
+			width: 68%;
+			padding: 0px 6px 0px;
+			position: relative;
+			margin-top: 5px;
+			}
+			.zcwf_lblLeft .zcwf_privacy {padding: 6px;
+			}
+			.zcwf_lblLeft .wfrm_fld_dpNn {display: none;
+			}
+			.dIB {display: inline-block;
+			}
+			.zcwf_lblLeft .zcwf_col_fld_slt{
+			width: 100%;
+			border: 1px solid  #ccc;
+			background:  #fff;
+			border-radius: 4px;
+			font-size: 12px;
+			float: left;
+			resize: vertical;
+	
+      font-size: 1.5rem;
+      color: #111827;
+      padding: 0.55rem 0.65rem;
+      line-height: 1.25;
+      outline: none;
+      height: 35px;
+			}
+			.zcwf_lblLeft .zcwf_row:after, .zcwf_lblLeft .zcwf_col_fld:after{
+			content: '';
+			display: table;
+			clear: both;
+			}
+			.zcwf_lblLeft .zcwf_col_help{
+			float: left;
+			margin-left: 7px;
+			font-size: 12px;
+			max-width: 35%;
+			word-break: break-word;
+			}
+			.zcwf_lblLeft .zcwf_help_icon{
+			cursor: pointer;
+			width: 16px;
+			height: 16px;
+			display: inline-block;
+			background:  #fff;
+			border: 1px solid  #c0c6cc;
+			color:  #c1c1c1;
+			text-align: center;
+			font-size: 11px;
+			line-height: 16px;
+			font-weight: bold;
+			border-radius: 50%;
+			}
+			.zcwf_lblLeft .zcwf_row {margin: 15px 0px;
+			}
+			.zcwf_lblLeft .formsubmit{
+			margin-right: 5px;
+			cursor: pointer;
+			color:  #313949;
+			font-size: 12px;
+			}
+			.zcwf_lblLeft .zcwf_privacy_txt{
+			width: 90%;
+			color: rgb(0, 0, 0);
+			font-size: 12px;
+			font-family: Arial;
+			display: inline-block;
+			vertical-align: top;
+			color:  #313949;
+			padding-top: 2px;
+			margin-left: 6px;
+			}
+			.zcwf_lblLeft .zcwf_button{
+			font-size: 16px;
+			color:  #313949;
+			border: 1px solid  #c0c6cc;
+			padding: 3px 9px;
+			border-radius: 4px;
+			cursor: pointer;
+			max-width: 120px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			}
+			.zcwf_lblLeft .zcwf_tooltip_over{
+			position: relative;
+			}
+			.zcwf_lblLeft .zcwf_tooltip_ctn{
+			position: absolute;
+			background:  #dedede;
+			padding: 3px 6px;
+			top: 3px;
+			border-radius: 4px;
+			word-break: break-word;
+			min-width: 100px;
+			max-width: 150px;
+			color:  #313949;
+			z-index: 100;
+			}
+			.zcwf_lblLeft .zcwf_ckbox{
+			float: left;
+			}
+			.zcwf_lblLeft .zcwf_file{
+			width: 55%;
+			box-sizing: border-box;
+			float: left;
+			}
+			.cBoth:after{
+			content: '';
+			display: block;
+			clear: both;
+			}
+			@media all and  (max-width: 600px){
+			.zcwf_lblLeft .zcwf_col_lab, .zcwf_lblLeft .zcwf_col_fld{
+			width: auto;
+			float: none !important;
+			}
+			.zcwf_lblLeft .zcwf_col_help {width: 40%;
+			}
+			}
+		</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		<div class = 'zcwf_title' style = 'color: black; font-family:Arial; font-size: 2.2rem; text-align: center;'>Wholesale Application</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF16'>Business Name
+					<span style = 'color:red;'>*</span>
+				</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'LEADCF16' aria-required = 'true' aria-label = 'LEADCF16' name = 'LEADCF16' aria-valuemax = '255' maxlength = '255'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'First_Name'>First Name
+					<span style = 'color:red;'>*</span>
+				</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'First_Name' aria-required = 'true' aria-label = 'First Name' name = 'First Name' aria-valuemax = '40' maxlength = '40'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'Last_Name'>Last Name
+					<span style = 'color:red;'>*</span>
+				</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'Last_Name' aria-required = 'true' aria-label = 'Last Name' name = 'Last Name' aria-valuemax = '80' maxlength = '80'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'Phone'>Phone
+					<span style = 'color:red;'>*</span>
+				</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'Phone' aria-required = 'true' aria-label = 'Phone' name = 'Phone' aria-valuemax = '30' maxlength = '30'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF21'>Business Phone</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'LEADCF21' aria-required = 'false' aria-label = 'LEADCF21' name = 'LEADCF21' aria-valuemax = '30' maxlength = '30'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'Email'>Email
+					<span style = 'color:red;'>*</span>
+				</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' ftype = 'email' autocomplete = 'false' id = 'Email' aria-required = 'true' aria-label = 'Email' name = 'Email' aria-valuemax = '100' crmlabel = '' maxlength = '100'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF29'>Preferred Contact Method</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<select class = 'zcwf_col_fld_slt' role = 'combobox' aria-expanded = 'false' aria-haspopup = 'listbox' id = 'LEADCF29'onChange='addAriaSelected5279830000217780001()' aria-required = 'false' aria-label = 'LEADCF29' name = 'LEADCF29'>
+					<option value = '-None-'>-None-</option>
+					<option value = 'Phone'>Phone</option>
+					<option value = 'Text'>Text</option>
+					<option value = 'Email'>Email</option>
+				</select>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF182'>Street Address</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'LEADCF182' aria-required = 'false' aria-label = 'LEADCF182' name = 'LEADCF182' aria-valuemax = '255' maxlength = '255'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF181'>Street Address  2</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'LEADCF181' aria-required = 'false' aria-label = 'LEADCF181' name = 'LEADCF181' aria-valuemax = '255' maxlength = '255'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF183'>City</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'LEADCF183' aria-required = 'false' aria-label = 'LEADCF183' name = 'LEADCF183' aria-valuemax = '255' maxlength = '255'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF184'>State &#x2f; Province</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<select class = 'zcwf_col_fld_slt' role = 'combobox' aria-expanded = 'false' aria-haspopup = 'listbox' id = 'LEADCF184'onChange='addAriaSelected5279830000217780001()' aria-required = 'false' aria-label = 'LEADCF184' name = 'LEADCF184'>
+					<option selected value = '-None-'>-None-</option>
+				</select>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF185'>Zip &#x2f; Postal Code</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'LEADCF185' aria-required = 'false' aria-label = 'LEADCF185' name = 'LEADCF185' aria-valuemax = '255' maxlength = '255'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF180'>Country &#x2f; Region</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<select class = 'zcwf_col_fld_slt' role = 'combobox' aria-expanded = 'false' aria-haspopup = 'listbox' id = 'LEADCF180'onChange='addAriaSelected5279830000217780001()' aria-required = 'false' aria-label = 'LEADCF180' name = 'LEADCF180'>
+					<option selected value = '-None-'>-None-</option>
+				</select>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF20'>TAX ID</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'LEADCF20' aria-required = 'false' aria-label = 'LEADCF20' name = 'LEADCF20' aria-valuemax = '255' maxlength = '255'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF24'>Location Type</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<select class = 'zcwf_col_fld_slt' role = 'combobox' aria-expanded = 'false' aria-haspopup = 'listbox' id = 'LEADCF24'onChange='addAriaSelected5279830000217780001()' aria-required = 'false' aria-label = 'LEADCF24' name = 'LEADCF24'>
+					<option value = '-None-'>-None-</option>
+					<option value = 'Retail&#x20;only'>Retail only</option>
+					<option value = 'Retail&#x20;&amp;&#x20;Wholesale&#x20;Locations'>Retail &amp; Wholesale Locations</option>
+					<option value = 'Wholesale&#x20;only'>Wholesale only</option>
+					<option value = 'Other'>Other</option>
+				</select>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF51'>Number of Locations</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'LEADCF51' aria-required = 'false' aria-label = 'LEADCF51' name = 'LEADCF51' aria-valuemax = '9' maxlength = '9'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF27'>Do You Have A Website&#x3f;</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<select class = 'zcwf_col_fld_slt' role = 'combobox' aria-expanded = 'false' aria-haspopup = 'listbox' id = 'LEADCF27'onChange='addAriaSelected5279830000217780001()' aria-required = 'false' aria-label = 'LEADCF27' name = 'LEADCF27'>
+					<option value = '-None-'>-None-</option>
+					<option value = 'Yes'>Yes</option>
+					<option value = 'No'>No</option>
+				</select>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF28'>Interested in financing options&#x3f;</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<select class = 'zcwf_col_fld_slt' role = 'combobox' aria-expanded = 'false' aria-haspopup = 'listbox' id = 'LEADCF28'onChange='addAriaSelected5279830000217780001()' aria-required = 'false' aria-label = 'LEADCF28' name = 'LEADCF28'>
+					<option value = '-None-'>-None-</option>
+					<option value = 'Yes'>Yes</option>
+					<option value = 'No'>No</option>
+				</select>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF30'>How did you hear about us&#x3f;</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<select class = 'zcwf_col_fld_slt' role = 'combobox' aria-expanded = 'false' aria-haspopup = 'listbox' id = 'LEADCF30'onChange='addAriaSelected5279830000217780001()' aria-required = 'false' aria-label = 'LEADCF30' name = 'LEADCF30'>
+					<option value = '-None-'>-None-</option>
+					<option value = 'Direct&#x20;Mail'>Direct Mail</option>
+					<option value = 'Direct&#x20;Search'>Direct Search</option>
+					<option value = 'Email'>Email</option>
+					<option value = 'Google&#x20;Search'>Google Search</option>
+					<option value = 'Internet&#x20;Ad'>Internet Ad</option>
+					<option value = 'Referral'>Referral</option>
+					<option value = 'Trade&#x20;Show'>Trade Show</option>
+					<option value = 'Other'>Other</option>
+				</select>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF36'>Business Note</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<textarea style = 'font-family: Arial, sans-serif;' aria-multiline = 'true' id = 'LEADCF36' aria-required = 'false' aria-label = 'LEADCF36' name = 'LEADCF36'></textarea>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'LEADCF22'>Sales Rep</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'text' id = 'LEADCF22' aria-required = 'false' aria-label = 'LEADCF22' name = 'LEADCF22' aria-valuemax = '255' maxlength = '255'>
+				</input>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab' id = 'imageUploadField' style = 'font-size:16px; font-family: Arial;'>Upload Your Current Sales Tax Certificate</div>
+			<div class = 'zcwf_col_fld'>
+				<div class = 'cBoth'>
+					<input type = 'file' class = 'zcwf_file' name = 'theFile' aria-multiselectable = 'true' aria-labelledby = 'imageUploadField' id = 'theFile5279830000217780001' multiple />
+					<div class = 'zcwf_col_help'>
+					</div>
+				</div>
+				<p style = 'color:black;font-size:11px;padding-left:3px;'>File(s) size limit is 20MB.</p>
+			</div>
+		</div>
+		<div class = 'zcwf_row wfrm_fld_dpNn'>
+			<div class = 'zcwf_col_lab' style = 'font-size:16px; font-family: Arial;'>
+				<label for = 'Lead_Source'>Warm Leads Source</label>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<select class = 'zcwf_col_fld_slt' role = 'combobox' aria-expanded = 'false' aria-haspopup = 'listbox' id = 'Lead_Source'onChange='addAriaSelected5279830000217780001()' aria-required = 'false' aria-label = 'Lead Source' name = 'Lead Source'>
+					<option value = '-None-'>-None-</option>
+					<option value = 'Old&#x20;System&#x20;Lead'>Old System Lead</option>
+					<option value = 'RYOT&#x20;LIST'>RYOT LIST</option>
+					<option value = 'Cannabis&#x20;Media&#x20;List'>Cannabis Media List</option>
+					<option value = 'Wholesale&#x20;Application'>Wholesale Application</option>
+					<option value = 'Advertisement'>Advertisement</option>
+					<option value = 'Cold&#x20;Call'>Cold Call</option>
+					<option value = 'External&#x20;Referral'>External Referral</option>
+					<option value = 'Sales&#x20;Email&#x20;Alias'>Sales Email Alias</option>
+					<option value = 'Trade&#x20;Show'>Trade Show</option>
+					<option value = 'Direct&#x20;Mail&#x20;Postcard'>Direct Mail Postcard</option>
+					<option value = 'Magazine&#x20;Catalog&#x20;Insert'>Magazine Catalog Insert</option>
+					<option value = 'Chat'>Chat</option>
+					<option value = 'Cold&#x20;Email&#x20;Marketing'>Cold Email Marketing</option>
+					<option value = 'Seen&#x20;at&#x20;a&#x20;Store&#x20;OR&#x20;Wholesaler'>Seen at a Store OR Wholesaler</option>
+					<option value = 'WhatsApp&#x20;-&#x20;Honeybee'>WhatsApp - Honeybee</option>
+					<option value = 'CannaDevices&#x20;Customer'>CannaDevices Customer</option>
+					<option value = 'CannaDevices&#x20;Lead'>CannaDevices Lead</option>
+					<option selected value = 'CD&#x20;Wholesale&#x20;App'>CD Wholesale App</option>
+					<option value = 'Dispomart&#x20;Lead'>Dispomart Lead</option>
+				</select>
+				<div class = 'zcwf_col_help'>
+				</div>
+			</div>
+		</div>
+		<input type = 'text' type = 'hidden' style = 'display: none;' name = 'aG9uZXlwb3Q' value = ''/>
+		<div class = 'zcwf_row'>
+			<div class = 'zcwf_col_lab'>
+			</div>
+			<div class = 'zcwf_col_fld'>
+				<input type = 'submit' id = 'formsubmit' role = 'button' class = 'formsubmit zcwf_button' value = 'Submit' aria-label = 'Submit' title = 'Submit'>
+					<input type = 'reset' class = 'zcwf_button' role = 'button' name = 'reset' value = 'Reset' aria-label = 'Reset' title = 'Reset'>
+					</div>
+				</div>
+				<script>
+					function addAriaSelected5279830000217780001(){
+						var optionElem = event.target;
+						var previousSelectedOption = optionElem.querySelector('[aria-selected=true]');
+						if (previousSelectedOption) {
+							previousSelectedOption.removeAttribute('aria-selected');
+						}
+						optionElem.querySelectorAll('option') [optionElem.selectedIndex] .ariaSelected = 'true';
+					}
+					function validateEmail5279830000217780001(){
+						var form = document.forms['WebToLeads5279830000217780001'];
+						var emailFld = form.querySelectorAll('[ftype=email]');
+						var i;
+						for(i = 0; i < emailFld.length; i++ ) {
+							var emailVal = emailFld[i].value;
+							if ((emailVal.replace (/^\s+|\s+$/g,'') ) .length != 0) {
+								var atpos = emailVal.indexOf('@');
+								var dotpos = emailVal.lastIndexOf('.');
+								if(atpos < 1 || dotpos < atpos + 2 || dotpos + 2 >= emailVal.length) {
+									alert('Please enter a valid email address. ');
+									emailFld[i].focus();
+									return false;
+								}
+							}
+						}
+						return true;
+					}
+					function checkMandatory5279830000217780001(){
+						var mndFileds = new Array('First Name', 'Last Name', 'Email', 'Phone', 'LEADCF16');
+						var fldLangVal = new Array('First\x20Name', 'Last\x20Name', 'Email', 'Phone', 'Business\x20Name');
+						for (i = 0; i < mndFileds.length; i++ ) {
+							var fieldObj = document.forms['WebToLeads5279830000217780001'] [mndFileds[i]];
+							if (fieldObj) {
+								if(((fieldObj.value) .replace (/^\s+|\s+$/g,'') ) .length == 0) {
+									if (fieldObj.type == 'file') {
+										alert('Please select a file to upload.');
+										fieldObj.focus();
+										return false;
+									}
+									alert(fldLangVal[i] + ' cannot be empty.');
+									fieldObj.focus();
+									return false;
+								} else if (fieldObj.nodeName == 'SELECT') {
+									if (fieldObj.options[fieldObj.selectedIndex].value == '-None-') {
+										alert(fldLangVal[i] + ' cannot be none.');
+										fieldObj.focus();
+										return false;
+									}
+								} else if (fieldObj.type == 'checkbox') {
+									if (fieldObj.checked == false) {
+										alert('Please accept  ' + fldLangVal[i]);
+										fieldObj.focus();
+										return false;
+									}
+								}
+								try{
+									if (fieldObj.name == 'Last Name') {
+										name = fieldObj.value;
+									}
+								} catch (e){}
+							}
+						}
+						if ( !validateFileUpload5279830000217780001 () ) {
+							return false;
+						}
+						if ( !validateEmail5279830000217780001 () ) {
+							return false;
+						}
+						var urlparams = new URLSearchParams(window.location.search);
+						if (urlparams.has ('service') && (urlparams.get ('service') === 'smarturl') ) {
+							var webform = document.getElementById('webform5279830000217780001');
+							var service = urlparams.get('service');
+							var smarturlfield = document.createElement('input');
+							smarturlfield.setAttribute('type', 'hidden');
+							smarturlfield.setAttribute('value', service);
+							smarturlfield.setAttribute('name', 'service');
+							webform.appendChild(smarturlfield);
+						}
+						document.querySelector('.crmWebToEntityForm .formsubmit').setAttribute('disabled', true);
+						return true;
+					}
+					$(
+					document).ready(function(){
+						$(
+						'#webform5279830000217780001').submit(function(e){
+							var ismandatory = checkMandatory5279830000217780001();
+							e.preventDefault();
+							if (ismandatory) {
+								if (typeof _wfa_track != 'undefined' && _wfa_track.wfa_submit) {
+									_wfa_track.wfa_submit(e);
+								}
+								var formData = new FormData(this );
+								$.ajax({
+									url: 'https://crm.zoho.com/crm/WebToLeadForm',
+									type: 'POST',
+									data: formData,
+									cache: false,
+									contentType: false,
+									processData: false,
+									success: function(data){
+										var splashinfodom = document.getElementById('wf_splash_info');
+										splashinfodom.innerText = data.actionvalue;
+										var splashdom = document.getElementById('wf_splash');
+										document.getElementById('webform5279830000217780001').reset.click();
+										splashdom.style.display = '';
+										setTimeout(function(){
+											splashdom.style.display = 'none';
+										},
+										5000);
+										document.querySelector('.crmWebToEntityForm .formsubmit').removeAttribute('disabled');
+									},
+									error: function(data){
+										alert('an error occurred');
+									}
+								});
+							}
+						});
+					});
+					function validateFileUpload5279830000217780001(){
+						var uploadedFiles = document.getElementById('theFile5279830000217780001');
+						var totalFileSize = 0;
+						if (uploadedFiles.files.length > 3) {
+							alert('You can upload a maximum of three files at a time.');
+							return false;
+						}
+						if('files'in uploadedFiles) {
+							if(uploadedFiles.files.length != 0) {
+								for(var i = 0; i < uploadedFiles.files.length; i++ ) {
+									var file = uploadedFiles.files[i];
+									if('size'in file) {
+										totalFileSize = totalFileSize + file.size;
+									}
+								}
+								if (totalFileSize > 20971520) {
+									alert('Total file(s) size should not exceed 20MB.');
+									return false;
+								}
+							}
+						}
+						return true;
+					}
+					function tooltipShow5279830000217780001(el){
+						var tooltip = el.nextElementSibling;
+						var tooltipDisplay = tooltip.style.display;
+						if (tooltipDisplay == 'none') {
+							var allTooltip = document.getElementsByClassName('zcwf_tooltip_over');
+							for (i = 0; i < allTooltip.length; i++ ) {
+								allTooltip[i].style.display = 'none';
+							}
+							tooltip.style.display = 'block';
+						} else {
+							tooltip.style.display = 'none';
+						}
+					}
+				</script>
+				<script id = 'webformDependencyScript5279830000217780001' src = 'https://crm.zohopublic.com/crm/WebFormDependencies?rid=e5d0acacd0a96823fda3ff43605d69bce7ef4c412194ec62d3644cb23af500bd'>
+			</script>
+			<!-- Do not remove this --- Analytics Tracking code starts -->
+			<script id = 'wf_anal' src = 'https://crm.zohopublic.com/crm/WebFormAnalyticsServeServlet?rid=ba33917c2f6e6fbc9749d123ee39c1985a177551907fd63bf16e0451de93a11238b65444aa5bf19dfcbaa170c139f21agid43fa002598be1f4e95c35827ca14c9b045ac0b735bd6a7aa87b80f34734f3030gida70e5da923a9da029a13dd96ce7c108d11b331524d84e73812e613a062daaa97gid7ebaba9ffb753bcc2f6040d7983d44ad88d6cc0035999585d8d12618547e8b5a&tw=1f7488f129c4d02bd76384b1857ad2c6cc3c9fe1126f88ba02dabb0d4a815d56'>
+		</script>
+		<!-- Do not remove this --- Analytics Tracking code ends. -->
+	</form>
+</div>

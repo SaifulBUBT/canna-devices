@@ -1,0 +1,473 @@
+<script src="{{ 'mhi-cart-add.js' | asset_url }}" defer="defer"></script>
+<style>
+  .mhi-quick-order {
+    background: #ffffff;
+    border: 2px solid var(--green-200);
+    border-radius: 1.7rem;
+    padding: 2.2rem 2.4rem;
+    box-shadow: 0 1rem 2.4rem rgba(16, 185, 129, 0.09);
+    width: auto;
+  }
+
+  .mhi-quick-order__title {
+    font-family: var(--ff-d);
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--green-800);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mhi-quick-order__subtitle {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    margin-bottom: 14px;
+  }
+
+  .mhi-quick-order__form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10rem auto;
+    gap: 0.8rem;
+  }
+
+  .mhi-quick-order__input {
+    padding: 8px 12px;
+    border: 1px solid var(--border-md);
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    font-family: var(--ff-m);
+    color: var(--text-primary);
+    outline: none;
+    transition: 0.2s;
+    width: 100%;
+  }
+
+  .mhi-quick-order__input:focus {
+    border-color: var(--green-500);
+    box-shadow: 0 0 0 0.3rem rgba(16, 185, 129, 0.16);
+  }
+
+  .mhi-quick-order__button {
+    background: var(--green-600);
+    color: #fff;
+    font-family: var(--ff-d);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: var(--r-sm);
+    transition: 0.2s;
+    white-space: nowrap;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .mhi-quick-order__button:hover:not([disabled]) {
+    background: var(--green-700);
+  }
+
+  .mhi-quick-order__button[disabled] {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .mhi-quick-order__message {
+    min-height: 2rem;
+    margin: 1rem 0 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.2rem;
+    color: #065f46;
+  }
+
+  .mhi-quick-order__message.is-error {
+    color: #b91c1c;
+  }
+
+  .mhi-quick-order__message.is-success {
+    color: #065f46;
+  }
+
+  /* dropdown SKU with product name  */
+  .mhi-autocomplete {
+    position: relative;
+  }
+
+  .mhi-autocomplete__dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    display: none;
+    z-index: 999;
+  }
+
+  .mhi-autocomplete__item {
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .mhi-autocomplete__item:hover {
+    background: #f5f5f5;
+  }
+
+  .mhi-autocomplete__title {
+    font-size: 13px;
+    color: #333;
+  }
+
+  .mhi-autocomplete__sku {
+    font-size: 12px;
+    color: #888;
+  }
+  /* disabled state */
+  .is-disabled {
+    opacity: 0.5;
+    pointer-events: auto;
+  }
+
+  .mhi-tooltip {
+    position: fixed;
+    background: var(--green-600);
+    color: #fff;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    z-index: 9999;
+  }
+  .disabled-input:disabled {
+    cursor: not-allowed;
+  }
+  @media screen and (max-width: 1050px) {
+    .mhi-quick-order {
+      width: 100%;
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .mhi-quick-order {
+      padding: 1.8rem 1.6rem;
+    }
+
+    .mhi-quick-order__form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="mhi-quick-order">
+  <h2 class="mhi-quick-order__title">⚡ Quick Order by SKU</h2>
+  <p class="mhi-quick-order__subtitle">Know what you need? Search by product or SKU and add directly to cart.</p>
+
+  <form
+    class="mhi-quick-order__form"
+    {% unless is_b2b %}
+      is-disabled
+    {% endunless %}
+    data-quick-order-form
+    data-b2b="{{ is_b2b }}"
+  >
+    <div class="mhi-autocomplete">
+      <input
+        class="mhi-quick-order__input"
+        type="text"
+        name="sku"
+        autocomplete="off"
+        placeholder="Search product or SKU"
+        required
+      >
+      <div class="mhi-autocomplete__dropdown" data-sku-dropdown></div>
+    </div>
+    <datalist id="mhi-sku-options-{{ section.id }}" data-quick-order-sku-list></datalist>
+    <input
+      class="mhi-quick-order__input disabled-input"
+      type="number"
+      name="qty"
+      min="1"
+      step="1"
+      placeholder="Qty"
+      value="1"
+      {% unless is_b2b %}
+        disabled
+      {% endunless %}
+      required
+    >
+    <button
+      type="submit"
+      data-add-to-cart=""
+      class="mhi-quick-order__button {% unless is_b2b %}is-disabled{% endunless %}"
+    >
+      Add
+      <span class="icon-wrap">
+        {{- 'icon-arrow.svg' | inline_asset_content -}}
+      </span>
+    </button>
+  </form>
+  <p
+    class="mhi-quick-order__message"
+    data-quick-order-message
+    aria-live="polite"
+  ></p>
+</div>
+
+<script>
+  (() => {
+    const section = document.querySelector('[data-hero-section-id]');
+    if (!section) return;
+
+    const skuInput = section.querySelector('input[name="sku"]');
+    const dropdown = section.querySelector('[data-sku-dropdown]');
+    if (!skuInput || !dropdown) return;
+
+    const STOREFRONT_TOKEN = {{ settings.storefront_api_token | json }};
+
+    // Shared cache: sku (lowercase) -> numeric variant id
+    // Used by the add-to-cart script below
+    window.__mhiVariantCache = new Map();
+
+    let searchTimer;
+
+    function renderDropdown(items) {
+      dropdown.innerHTML = '';
+      if (!items.length) { dropdown.style.display = 'none'; return; }
+
+      items.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'mhi-autocomplete__item';
+        div.innerHTML = `
+          <div class="mhi-autocomplete__title">${item.title}</div>
+          <div class="mhi-autocomplete__sku">${item.sku}</div>
+        `;
+        div.addEventListener('click', () => {
+          skuInput.value = item.sku;
+          dropdown.style.display = 'none';
+        });
+        dropdown.appendChild(div);
+      });
+
+      dropdown.style.display = 'block';
+    }
+
+    async function searchBySku(query) {
+      if (!STOREFRONT_TOKEN) return;
+
+      const safeQuery = query.replace(/['"]/g, '');
+
+      try {
+        const res = await fetch('/api/2026-04/graphql.json', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Shopify-Storefront-Access-Token': STOREFRONT_TOKEN,
+          },
+          body: JSON.stringify({
+            query: `{
+              products(first: 10, query: "${safeQuery}*") {
+                edges {
+                  node {
+                    title
+                    variants(first: 30) {
+                      edges {
+                        node {
+                          id
+                          sku
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }`,
+          }),
+        });
+
+        const data = await res.json();
+        const productEdges = data?.data?.products?.edges || [];
+
+        const items = [];
+        const lowerQuery = query.toLowerCase();
+
+        productEdges.forEach(({ node: product }) => {
+          const titleMatches = product.title.toLowerCase().includes(lowerQuery);
+
+          product.variants.edges.forEach(({ node: variant }) => {
+            if (!variant.sku) return;
+
+            const skuMatches = variant.sku.toLowerCase().includes(lowerQuery);
+            // Keep the variant if EITHER the product title or the SKU matches.
+            if (!titleMatches && !skuMatches) return;
+
+            const numericId = parseInt(variant.id.split('/').pop(), 10);
+            window.__mhiVariantCache.set(variant.sku.toLowerCase(), numericId);
+            items.push({ sku: variant.sku, title: product.title });
+          });
+        });
+
+        renderDropdown(items);
+      } catch (err) {
+        console.error('SKU search error:', err);
+      }
+    }
+
+    skuInput.addEventListener('input', () => {
+      const query = skuInput.value.trim();
+      clearTimeout(searchTimer);
+      dropdown.style.display = 'none';
+
+      if (query.length < 2) return;
+
+      // Debounce: wait 300ms after user stops typing
+      searchTimer = setTimeout(() => searchBySku(query), 300);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.mhi-autocomplete')) dropdown.style.display = 'none';
+    });
+  })();
+</script>
+
+<script>
+  (() => {
+    const section = document.querySelector('[data-hero-section-id]');
+    if (!section) return;
+
+    const form = section.querySelector('[data-quick-order-form]');
+    const messageNode = section.querySelector('[data-quick-order-message]');
+    const skuInput = form.querySelector('[name="sku"]');
+    const qtyInput = form.querySelector('[name="qty"]');
+    const addBtn = form.querySelector('[data-add-to-cart]');
+    const skuListNode = section.querySelector('[data-quick-order-sku-list]');
+
+    if (!form) return;
+
+    const isB2B = form.dataset.b2b === 'true';
+
+    // =========================
+    // MESSAGE FUNCTION
+    // =========================
+    function setMessage(text, type) {
+      if (!messageNode) return;
+      messageNode.textContent = text;
+      messageNode.classList.remove('is-error', 'is-success');
+      if (type) messageNode.classList.add(type);
+    }
+
+    // =========================
+    // TOOLTIP
+    // =========================
+    function showTooltip(el, message) {
+      const tooltip = document.createElement('div');
+      tooltip.className = 'mhi-tooltip';
+      tooltip.innerText = message;
+
+      document.body.appendChild(tooltip);
+
+      const rect = el.getBoundingClientRect();
+      tooltip.style.top = rect.top - 30 + 'px';
+      tooltip.style.left = rect.left + 'px';
+
+      setTimeout(() => tooltip.remove(), 2000);
+    }
+
+    // =========================
+    // NON-B2B LOCK
+    // =========================
+    if (!isB2B) {
+      form.querySelectorAll('input').forEach((input) => {
+        input.setAttribute('readonly', true);
+
+        if (input.name === 'sku') {
+          input.removeAttribute('list');
+        }
+
+        input.addEventListener('focus', (e) => e.target.blur());
+      });
+
+      form.addEventListener('click', (e) => {
+        e.preventDefault();
+        showTooltip(e.target, 'This feature is available only for B2B customers');
+      });
+
+      return;
+    }
+
+    // =========================
+    // QTY VALIDATION
+    // =========================
+    qtyInput.addEventListener('keydown', (e) => {
+      if (['-', '+', 'e', 'E', '.'].includes(e.key)) e.preventDefault();
+    });
+
+    qtyInput.addEventListener('focus', () => {
+      // Make it easy to replace the default "1" with a new quantity.
+      qtyInput.select();
+    });
+
+    qtyInput.addEventListener('input', () => {
+      // Keep typing fluid; normalize value only when the field loses focus.
+      qtyInput.value = qtyInput.value.replace(/[^0-9]/g, '');
+    });
+
+    qtyInput.addEventListener('blur', () => {
+      const val = parseInt(qtyInput.value, 10);
+      qtyInput.value = Number.isInteger(val) && val > 0 ? String(val) : '1';
+    });
+
+    // =========================
+    // SKU HELPERS
+    // =========================
+    const extractSku = (value) => {
+      const raw = value.trim();
+      if (!raw.includes(' | ')) return raw;
+      return raw.split(' | ').pop().trim();
+    };
+
+    // =========================
+    // ADD TO CART
+    // =========================
+    addBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      const rawSku = skuInput.value.trim();
+      const sku = extractSku(rawSku);
+      const qty = parseInt(qtyInput.value, 10) || 1;
+
+      if (!sku) {
+        setMessage('Please enter a SKU', 'is-error');
+        return;
+      }
+
+      // Variant id is populated by the autocomplete search above
+      const variantId = window.__mhiVariantCache?.get(sku.toLowerCase());
+      if (!variantId) {
+        setMessage(`SKU "${sku}" not found. Search and select from the dropdown first.`, 'is-error');
+        return;
+      }
+
+      setMessage('Adding to cart...', null);
+      addBtn.disabled = true;
+
+      // Shared helper owns the cart_type (drawer/page/notification) behaviour.
+      MhiCart.add([{ id: variantId, quantity: qty }], {
+        onError: (msg) => setMessage(msg || 'Failed to add to cart', 'is-error'),
+        onSuccess: () => {
+          setMessage(`Added ${qty} × ${sku} to cart`, 'is-success');
+          form.reset();
+          qtyInput.value = 1;
+        },
+      }).finally(() => {
+        addBtn.disabled = false;
+      });
+    });
+  })();
+</script>

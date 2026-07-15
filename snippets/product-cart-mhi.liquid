@@ -1,0 +1,258 @@
+{%- if styles_only -%}
+  {%- style -%}
+    .na-card {
+      --na-strain-brand: #0f766e;
+
+      .na-card__add::after {
+        content: none !important;
+      }
+      --na-strain-tint-1: #ecf8f2;
+      --na-strain-tint-2: #dff2e7;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #deded9;
+      box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
+      justify-content: space-between;
+    }
+
+    .na-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--sh-lg);
+    }
+
+    .na-card--sativa {
+      --na-strain-brand: #0f8f61;
+      --na-strain-tint-1: #edf9ef;
+      --na-strain-tint-2: #dcf3e3;
+    }
+
+    .na-card--indica {
+      --na-strain-brand: #4f46e5;
+      --na-strain-tint-1: #f1efff;
+      --na-strain-tint-2: #e5e4ff;
+    }
+
+    .na-card--hybrid {
+      --na-strain-brand: #c05621;
+      --na-strain-tint-1: #fff4ea;
+      --na-strain-tint-2: #ffe8d5;
+    }
+
+    .na-card__top {
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+    }
+
+    .na-card__badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      font-family: var(--ff-d);
+      font-size: 10px;
+      line-height: 1;
+      letter-spacing: 0.8px;
+      padding: 6px 10px;
+      text-transform: uppercase;
+      border-radius: var(--r-full);
+    }
+
+    .na__grid > .na-card:nth-child(4n + 1) .na-card__badge:not(.na-card__badge--low):not(.na-card__badge--out),
+    #product-grid > .grid__item:nth-child(4n + 1) .na-card .na-card__badge:not(.na-card__badge--low):not(.na-card__badge--out) {
+      background: var(--green-500);
+      color: #fff;
+    }
+
+    .na__grid > .na-card:nth-child(4n + 2) .na-card__badge:not(.na-card__badge--low):not(.na-card__badge--out),
+    #product-grid > .grid__item:nth-child(4n + 2) .na-card .na-card__badge:not(.na-card__badge--low):not(.na-card__badge--out) {
+      background: var(--fire-500);
+      color: #fff;
+    }
+
+    .na__grid > .na-card:nth-child(4n + 3) .na-card__badge:not(.na-card__badge--low):not(.na-card__badge--out),
+    #product-grid > .grid__item:nth-child(4n + 3) .na-card .na-card__badge:not(.na-card__badge--low):not(.na-card__badge--out) {
+      background: linear-gradient(135deg, var(--green-600), var(--indica-600));
+      color: #fff;
+    }
+
+    .na__grid > .na-card:nth-child(4n + 4) .na-card__badge:not(.na-card__badge--low):not(.na-card__badge--out),
+    #product-grid > .grid__item:nth-child(4n + 4) .na-card .na-card__badge:not(.na-card__badge--low):not(.na-card__badge--out) {
+      background: linear-gradient(135deg, var(--fire-500), var(--sativa-500));
+      color: #fff;
+    }
+
+    .price-compare {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .na-card__badge--low {
+      background: #f59e0b;
+    }
+
+    .na-card__badge--out {
+      background: #dc2626;
+    }
+
+    .na-card__media {
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--na-strain-tint-1), var(--na-strain-tint-2));
+    }
+
+    .na-card__image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .na-card__placeholder {
+      font-size: 4rem;
+    }
+
+    .na-card__body {
+      padding: 1.2rem 1rem 0;
+    }
+
+    .na-card__brand {
+      font-size: 10px;
+      font-weight: var(--fw-display-700);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+
+    .na__grid > .na-card:nth-child(4n + 1) .na-card__brand,
+    #product-grid > .grid__item:nth-child(4n + 1) .na-card .na-card__brand {
+      color: var(--indica-600);
+    }
+
+    .na__grid > .na-card:nth-child(4n + 2) .na-card__brand,
+    #product-grid > .grid__item:nth-child(4n + 2) .na-card .na-card__brand {
+      color: var(--fire-600);
+    }
+
+    .na__grid > .na-card:nth-child(4n + 3) .na-card__brand,
+    #product-grid > .grid__item:nth-child(4n + 3) .na-card .na-card__brand {
+      color: var(--green-700);
+    }
+
+    .na__grid > .na-card:nth-child(4n + 4) .na-card__brand,
+    #product-grid > .grid__item:nth-child(4n + 4) .na-card .na-card__brand {
+      color: var(--sativa-700);
+    }
+
+    .na-card__name {
+      font-family: var(--ff-d);
+      font-weight: var(--fw-display-700);
+      font-size: 14px;
+      color: var(--color-text-main);
+      line-height: 1.3;
+      margin: 0.3rem 0 0;
+      max-width: 290px !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+    }
+
+    .na-card__meta {
+      font-size: 11px;
+      color: var(--color-text-dim);
+      margin: 0.35rem 0 0.9rem;
+    }
+
+    .na-card.is-sold-out {
+      opacity: 0.95;
+    }
+
+    .spark-main-section {
+      padding: 0 10px 12px;
+    }
+    .b2b-info-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--sativa-50);
+      border: 1px solid var(--sativa-400);
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 5px;
+    }
+    .b2b-info-box .info-icon {
+      font-size: 20px;
+      width: 25px;
+    }
+    .b2b-customer-info {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-dim);
+      margin: 0;
+    }
+  {%- endstyle -%}
+{%- else -%}
+  <article class="na-card na-card--{{ strain_key }}{% if is_sold_out %} is-sold-out{% endif %}" role="listitem">
+    <a class="na-card__top" href="{{ product.url }}">
+      {%- if is_sold_out -%}
+        <span class="na-card__badge na-card__badge--out">Sold out</span>
+      {%- elsif track_inventory and inventory_qty < 20 -%}
+        <span class="na-card__badge na-card__badge--low">Low</span>
+      {%- else -%}
+        {% if product.metafields.custom.badge_text %}
+          <span class="na-card__badge">{{ product.metafields.custom.badge_text | default: 'New' | escape }}</span>
+        {% endif %}
+      {%- endif -%}
+
+      <div class="na-card__media">
+        {%- if product.featured_image != blank -%}
+          {{ product.featured_image
+ | image_url: width: 540
+ | image_tag: loading: 'lazy', class: 'na-card__image', alt: product.title
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'comming_soon.jpg' | asset_url }}"
+            class="na-card__image"
+            alt="Placeholder image"
+            height="auto"
+            width="auto"
+            loading="lazy">
+        {%- endif -%}
+      </div>
+
+      <div class="na-card__body">
+        {% if product.metafields.custom.brand != blank %}
+          <p class="na-card__brand">{{ product.metafields.custom.brand }}</p>
+        {% endif %}
+        <h3 class="na-card__name">{{ product.title | escape }}</h3>
+        {% unless customer and customer.tags contains 'b2b' %}
+          <div class="b2b-info-box">
+            <span class="info-icon">
+              {{ 'icon-info.svg' | inline_asset_content }}
+            </span>
+            <h2 class="b2b-customer-info">Only B2B customers can see prices and other details</h2>
+          </div>
+        {% endunless %}
+
+      {% comment %} 
+                        <p class="na-card__meta">
+                        {%- if product.type != blank -%}
+                        {{ product.type | escape }}
+                        {%- else -%}
+                        Featured Product
+                        {%- endif -%}
+                        </p> 
+                  {% endcomment %}
+      </div>
+    </a>
+
+    <div class="spark-main-section">
+      <spark-product-card show-stock parent-id="{{ product.id }}"></spark-product-card>
+    </div>
+  </article>
+{%- endif -%}

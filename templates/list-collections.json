@@ -1,0 +1,56 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "title": "Collections",
+        "sort": "alphabetical",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "selected_collections": [
+          "novelties",
+          "smokers-travel-kits",
+          "vaporizers",
+          "waterpipes",
+          "bangers-and-dab-nails",
+          "carb-caps",
+          "bong-bowls",
+          "dab-tools",
+          "hand-pipes",
+          "ash-and-reclaim-catchers",
+          "grinders",
+          "adapters-and-downstems",
+          "dugouts-and-one-hitters",
+          "nectar-collectors",
+          "stash-and-storage",
+          "dab-inserts",
+          "odor-eliminators",
+          "cleaning-supplies",
+          "ashtrays",
+          "dab-stations",
+          "display-stands",
+          "torches-and-lighters",
+          "rolling-supplies",
+          "puffco-accessories",
+          "silicone-accessories",
+          "digital-scales"
+        ],
+        "padding_top": 52,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

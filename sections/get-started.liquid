@@ -1,0 +1,501 @@
+{% comment %}
+  Get Started in 3 Steps — Section
+  Lucide Icons loaded via CDN. If already loaded globally, remove the <script> tag below.
+{% endcomment %}
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" crossorigin="anonymous" defer></script>
+
+<style>
+  /* ============================================================
+     GET STARTED — SECTION
+     ============================================================ */
+
+  .gs {
+    padding: 80px 24px;
+    position: relative;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+
+    /* ── A. Base background colour ── */
+    background-color: #edf9f3;
+
+    /* ── B. Ambient radial glows ── */
+    background-image:
+      radial-gradient(ellipse 58% 90% at   0% 50%, rgba(46,160,112,.10) 0%, transparent 65%),
+      radial-gradient(ellipse 58% 90% at 100% 50%, rgba(46,160,112,.10) 0%, transparent 65%),
+      radial-gradient(ellipse 95% 55% at  50%   0%, rgba(46,160,112,.05) 0%, transparent 80%);
+  }
+
+  /* ── C. Concentric contour / topographic ring lines ──
+     repeating-radial-gradient draws evenly spaced elliptical rings.
+     One set centres off-screen left, one off-screen right.         */
+
+
+  {% comment %} .gs::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      repeating-radial-gradient(
+        ellipse at 6% 50%,
+        transparent 0px,
+        transparent 42px,
+        rgba(46,160,112,.058) 42px,
+        rgba(46,160,112,.058) 44px
+      ),
+      repeating-radial-gradient(
+        ellipse at 94% 50%,
+        transparent 0px,
+        transparent 42px,
+        rgba(46,160,112,.058) 42px,
+        rgba(46,160,112,.058) 44px
+      );
+  } {% endcomment %}
+
+  /* ── D. Dot-grid accent — upper-right quadrant ── */
+  .gs::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 28%;
+    height: 62%;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(
+      circle,
+      rgba(46,160,112,.22) 1.2px,
+      transparent 1.2px
+    );
+    background-size: 16px 16px;
+    opacity: .38;
+  }
+
+
+  /* ── Layout container ── */
+  .gs__container {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+
+  /* ============================================================
+     HEADING
+     ============================================================ */
+
+  .gs__heading {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .gs__title {
+    font-size: 44px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -.5px;
+    line-height: 1.12;
+    margin: 0 0 16px;
+  }
+
+  .gs__title-accent {
+    color: #17a268;
+  }
+
+  .gs__subtitle {
+    font-size: 16px;
+    color: #64748b;
+    line-height: 1.65;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+
+  /* ============================================================
+     STEPS ROW
+     ============================================================ */
+
+  .gs__steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+
+
+  /* ── Card ── */
+  .gs__card {
+      position: relative;
+      background: #ffffff40;
+      border-radius: 18px;
+      padding: 36px 26px 26px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 4px 20px rgba(15, 23, 42, .08);
+      transition: box-shadow .25s ease, transform .25s ease;
+      flex-basis: auto;
+      text-align: center;
+      margin-top: 28px;
+  }
+
+  .gs__card:hover {
+    box-shadow:
+      0 2px 4px  rgba(15,23,42,.05),
+      0 8px 28px rgba(15,23,42,.11);
+    transform: translateY(-2px);
+  }
+
+  /* ── Card top row: badge + icon sit side-by-side, positioned at top center ── */
+  .gs__card-top {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    z-index: 2;
+  }
+
+  /* ── Number badge ── */
+  .gs__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    background: #17a268;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+    border: 3px solid #fff;
+  }
+
+  .gs__icon-wrapper {
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      border-radius: 50px;
+      text-align: center;
+      display: flex;
+      align-items: CENTER;
+      justify-content: center;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 4px 20px rgba(15, 23, 42, .08);
+  }
+
+  /* ── Lucide icon ── */
+  .gs__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: transparent;
+    border-radius: 50%;
+    color: #1a6b50;
+    stroke-width: 1.75;
+    flex-shrink: 0;
+  }
+
+  .gs__card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px;
+  }
+
+  .gs__card-sub {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+
+  /* ============================================================
+     CTA BUTTON
+     ============================================================ */
+
+  .gs__cta {
+    text-align: center;
+  }
+  .icon-wrap{
+    padding-left: 5px;
+  }
+
+  .gs__btn {
+    display: inline-flex;
+      background: #17a268;
+      color: #fff;
+      text-decoration: none;
+      padding: 16px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+
+      text-transform: uppercase;
+     box-shadow: 0 4px 16px rgba(26, 107, 80, .28);
+
+      text-align: center;
+      justify-content: center;
+  }
+
+  .gs__btn:hover,
+  .gs__btn:focus-visible {
+    background: #17a268;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(26,107,80,.40);
+    color: #fff;
+    outline: none;
+  }
+
+  .gs__btn-icon {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    flex-shrink: 0;
+  }
+
+
+  /* ============================================================
+     RESPONSIVE — TABLET  (≤ 991 px)
+     card-padding-top: 22 → badge-center: 22 + 18 = 40 px
+     ============================================================ */
+  @media (max-width: 991px) {
+    .gs__title      { font-size: 36px; }
+    .gs__card {
+      padding: 22px 18px 20px;   /* padding-top = 22 */
+      margin-top: 26px;
+    }
+
+    .gs__badge {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      font-size: 16px;           /* badge-radius = 18 */
+      border: 2px solid #fff;
+    }
+
+    .gs__icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .gs__card-top {
+      top: -18px;
+    }
+  }
+
+
+  /* ============================================================
+     RESPONSIVE — MOBILE  (≤ 767 px)
+     Cards stack vertically; connector becomes a vertical dash line
+     aligned to badge horizontal-centre:
+       card-padding-left(26) + badge-radius(20) − 1px = 45 px
+     ============================================================ */
+  @media (max-width: 767px) {
+    .gs               { padding: 60px 16px; }
+    .gs__heading      { margin-bottom: 36px; }
+    .gs__title        { font-size: 28px; letter-spacing: 0; }
+    .gs__subtitle     { font-size: 15px; }
+    .gs__card         {
+          padding: 42px 26px 26px;
+          margin-top: 48px;
+        } /* reset tablet override */
+
+    .gs__badge {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      font-size: 18px;
+    }
+
+    .gs__steps {
+      flex-direction: column;
+      gap: 0;
+      align-items: stretch;
+      margin-bottom: 36px;
+    }
+
+    .gs__card-top {
+      top: -20px;
+    }
+
+    /* Vertical dash line, horizontally centred on the badge */
+    .gs__connector {
+      flex: 0 0 auto;
+      height: 28px;
+      width: 0;
+      border-top: none;
+      border-left: 2px dashed #98cfc0;
+      margin-top: 0;
+      margin-left: 45px;       /* 26 + 20 − 1 = 45 */
+      align-self: flex-start;
+    }
+  }
+</style>
+
+<!--
+  ============================================================
+  MARKUP
+  ============================================================
+-->
+<section class="gs" aria-labelledby="gs-title">
+  <div class="gs__container">
+    <!-- Heading -->
+    <header class="gs__heading">
+      <h2 class="gs__title" id="gs-title">
+        {{ section.settings.heading }}
+        <span class="gs__title-accent">
+          {{ section.settings.sub_heading }}
+        </span>
+      </h2>
+      <p class="gs__subtitle">
+        {{ section.settings.description }}
+      </p>
+    </header>
+
+    <!-- Steps -->
+    <div class="gs__steps" role="list">
+      {% for block in section.blocks %}
+        {% render 'get-started-step-mhi', block: block, index: forloop.index %}
+      {% endfor %}
+    </div>
+
+    <!-- CTA -->
+    <div class="gs__cta">
+      <a
+        href="{{ section.settings.button_link | default: '/pages/wholesale-application' }}"
+        class="gs__btn"
+      >
+        {{ section.settings.button_label | default: 'Apply For Wholesale Account' }}
+        <span class="icon-wrap">
+          {{- 'icon-arrow.svg' | inline_asset_content -}}
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* Initialise Lucide icons — handles both sync and async script loading */
+  (function () {
+    function initLucide() {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initLucide);
+    } else {
+      initLucide();
+    }
+
+    document.addEventListener('shopify:section:load', initLucide);
+    document.addEventListener('shopify:block:select', initLucide);
+    document.addEventListener('shopify:block:deselect', initLucide);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Get Started",
+  "tag": "section",
+  "class": "section get-started",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get Started in"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "Sub Heading",
+      "default": "3 Steps"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Join hundreds of dispensaries who trust CannaDevices for premium accessories and white-glove service."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Apply For Wholesale Account"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Step number",
+          "default": "1"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Register"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "No purchase required"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Get Started",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "1",
+            "title": "Register",
+            "caption": "No purchase required"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "2",
+            "title": "Get Approved",
+            "caption": "Same-day approvals"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "3",
+            "title": "Start Ordering",
+            "caption": "3000+ products"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

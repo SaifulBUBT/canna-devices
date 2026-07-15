@@ -1,0 +1,22 @@
+{%- assign dummy_titles = 'BIC|CANNADEVICES|DIP DEVICES|GRAV|JEROME BAKER|OOZE|PAX|PULSAR|RAW|CCELL' | split: '|' -%}
+{%- assign dummy_counts = '18|85|12|15|8|31|6|42|22|9' | split: '|' -%}
+
+<ul class="collection-list main-list-collections__grid" role="list">
+  {%- for dummy_title in dummy_titles -%}
+    {%- assign dummy_count = dummy_counts[forloop.index0] -%}
+    {% comment %} {%- assign short_name = dummy_title | split: ' ' | first | upcase -%} {% endcomment %}
+    <li class="collection-list__item main-list-collections__item">
+      <a href="#" class="main-list-collections__card">
+        <span class="main-list-collections__overlay"></span>
+        <span class="main-list-collections__content">
+          {% comment %} <span class="main-list-collections__abbr">{{ short_name }}</span> {% endcomment %}
+          <span class="main-list-collections__title">{{ dummy_title }}</span>
+          <span class="main-list-collections__count">
+            {{- dummy_count }}
+            <span class="pd">products</span>
+          </span>
+        </span>
+      </a>
+    </li>
+  {%- endfor -%}
+</ul>

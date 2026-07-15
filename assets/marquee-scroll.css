@@ -1,0 +1,48 @@
+/*
+  Shared marquee / logo-scroll animation.
+  Used by sections: top-brand, trusted-by-dispensaries.
+
+  Markup contract (see snippets/marquee-scroll.liquid):
+    [data-marquee]                wrapper (gets data-animated="true" via JS)
+    [data-marquee-track]          inner element whose children scroll
+    [data-marquee-direction]      optional "reverse" to flip scroll direction
+
+  Speed is shared: duration = data-marquee-factor * item count (set by JS),
+  travel distance = --_scroll-end. Keep both identical here so every marquee
+  in the theme scrolls at the same pace.
+*/
+
+[data-marquee] {
+  overflow: hidden;
+}
+
+[data-marquee][data-animated='true'] {
+  --_scroll-end: calc(-70% + 5rem);
+}
+
+[data-marquee][data-animated='true'] [data-marquee-track] {
+  width: max-content;
+  flex-wrap: nowrap;
+  animation: marquee-scroll var(--_animation-duration, 20s) linear infinite;
+}
+
+[data-marquee][data-marquee-direction='reverse'][data-animated='true'] [data-marquee-track] {
+  animation-direction: reverse;
+}
+
+/* Pause when hovering the marquee (covers hovering any child). */
+[data-marquee][data-animated='true']:hover [data-marquee-track] {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translate(var(--_scroll-end));
+  }
+}
+
+@media (max-width: 768px) {
+  [data-marquee][data-animated='true'] {
+    --_scroll-end: calc(-50% - 5rem);
+  }
+}

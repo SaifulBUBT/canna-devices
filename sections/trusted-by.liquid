@@ -1,0 +1,297 @@
+<section class="trusted-by" id="trusted-by-{{ section.id }}">
+  <div class="page-width">
+    <div class="trusted-by__head">
+      {%- if section.settings.kicker != blank -%}
+        <p class="trusted-by__kicker">{{ section.settings.kicker | escape }}</p>
+      {%- endif -%}
+
+      <h2 class="trusted-by__title">{{ section.settings.heading | escape }}</h2>
+    </div>
+
+    <div class="trusted-by__grid" role="list">
+      {%- assign has_review_blocks = false -%}
+      {%- for block in section.blocks limit: 3 -%}
+        {%- assign has_review_blocks = true -%}
+        {% render 'trusted-by-card-mhi', block: block %}
+      {%- endfor -%}
+
+      {%- unless has_review_blocks -%}
+        {% for i in (1..3) %}
+          <article class="trusted-by__card is-green" role="listitem">
+            <p class="trusted-by__stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="trusted-by__quote">
+              "CannaDevices is our go-to. Quality American-made glass at prices that make sense."
+            </p>
+            <div class="trusted-by__author-row">
+              <div class="trusted-by__avatar">GL</div>
+              <div>
+                <p class="trusted-by__author">Green Leaf Dispensary</p>
+                <p class="trusted-by__location">Tampa, FL</p>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      {%- endunless -%}
+    </div>
+  </div>
+</section>
+
+{%- style -%}
+  .trusted-by {
+    padding-top: 0;
+    padding-bottom: 20px;
+  }
+
+  .trusted-by__head {
+    margin-bottom: 2rem;
+  }
+  .trusted-by__card:hover {
+    box-shadow: var(--sh-md);
+    transform: translateY(-2px);
+  }
+
+  .trusted-by__kicker {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-700);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    color: var(--fire-600);
+  }
+
+  .trusted-by__title {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-900);
+    font-size: 32px;
+    color: var(--color-text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .trusted-by__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+
+  .trusted-by__card {
+    background: var(--white);
+    border: 1px solid var(--border-md);
+    border-radius: var(--r-lg);
+    padding: 2.2rem;
+    box-shadow: var(--sh-xs);
+  }
+
+  .trusted-by__stars {
+    margin-bottom: 12px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin: 0;
+    color: var(--green-500);
+  }
+
+  .trusted-by__card.is-indica .trusted-by__stars {
+    color: var(--indica-500);
+  }
+
+  .trusted-by__card.is-fire .trusted-by__stars {
+    color: var(--sativa-500);
+  }
+
+  .trusted-by__quote {
+    font-size: 13px;
+    color: var(--text-body);
+    line-height: 1.75;
+    margin-bottom: 6px;
+    margin-top: 3px;
+    font-style: italic;
+    color: var(--color-text-body);
+  }
+
+  .trusted-by__author-row {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+  }
+
+  .trusted-by__avatar {
+    height: 3.6rem;
+    width: 3.6rem;
+    border-radius: var(--r-full);
+    display: grid;
+    place-items: center;
+    font-family: var(--ff-d);
+    font-size: 1.2rem;
+    font-weight: var(--fw-display-700);
+    background: var(--green-500);
+    color: #fff;
+  }
+
+  .trusted-by__card.is-indica .trusted-by__avatar {
+    background: var(--indica-500);
+  }
+
+  .trusted-by__card.is-fire .trusted-by__avatar {
+    background: var(--sativa-500);
+  }
+
+  .trusted-by__author {
+    font-size: 12px;
+    margin: 0;
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-700);
+    color: var(--color-text-main);
+  }
+
+  .trusted-by__location {
+    font-size: 10px;
+    margin: 0;
+    color: var(--color-text-dim);
+  }
+
+  @media screen and (max-width: 1099px) {
+    .trusted-by__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .trusted-by__grid {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+
+    .trusted-by__card {
+      padding: 1.8rem;
+    }
+
+    .trusted-by__quote {
+      font-size: 1.45rem;
+    }
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Trusted By",
+  "tag": "section",
+  "class": "section trusted-by",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Real Reviews"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trusted by Dispensaries"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "stars",
+          "label": "Stars text",
+          "default": "★★★★★"
+        },
+        {
+          "type": "text",
+          "id": "rating_label",
+          "label": "Rating label",
+          "default": "5 out of 5 stars"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "CannaDevices is our go-to. Quality American-made glass at prices that make sense."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Green Leaf Dispensary"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location",
+          "default": "Tampa, FL"
+        },
+        {
+          "type": "text",
+          "id": "initials",
+          "label": "Initials",
+          "default": "GL"
+        },
+        {
+          "type": "select",
+          "id": "accent",
+          "label": "Accent color",
+          "default": "green",
+          "options": [
+            { "value": "green", "label": "Green" },
+            { "value": "indica", "label": "Indica" },
+            { "value": "fire", "label": "Sativa" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trusted By",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "stars": "★★★★★",
+            "rating_label": "5 out of 5 stars",
+            "quote": "CannaDevices is our go-to. Quality American-made glass at prices that make sense.",
+            "author": "Green Leaf Dispensary",
+            "location": "Tampa, FL",
+            "initials": "GL",
+            "accent": "green"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "stars": "★★★★★",
+            "rating_label": "5 out of 5 stars",
+            "quote": "The reorder feature saves us time every week. Wish we switched sooner.",
+            "author": "MedHigh Collective",
+            "location": "Chicago, IL",
+            "initials": "MH",
+            "accent": "indica"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "stars": "★★★★★",
+            "rating_label": "5 out of 5 stars",
+            "quote": "Our staff can explain products confidently now. Accessory sales are up.",
+            "author": "NorthWest Wellness",
+            "location": "Portland, OR",
+            "initials": "NW",
+            "accent": "fire"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

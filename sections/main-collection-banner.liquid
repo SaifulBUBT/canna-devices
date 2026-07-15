@@ -1,0 +1,306 @@
+{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  /* Collection Hero Banner Responsive Styles */
+  .collection-hero-banner {
+    background-color: var(--green-700);
+    background-image: url('{{ 'lines-pattern.png' | asset_url }}');
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 2rem;
+    color: white;
+    margin-bottom: 2rem;
+  }
+
+  .collection-hero-banner__wrapper {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Image/Icon Container */
+  .collection-hero-banner__image-box {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .collection-hero-banner__image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Content Container */
+  .collection-hero-banner__content {
+    flex: 1;
+  }
+
+  /* Breadcrumb */
+  .collection-hero-banner__breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.3rem;
+    color: var(--color-bg-card);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .collection-hero-banner__breadcrumb a {
+    color: var(--color-bg-card);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .collection-hero-banner__breadcrumb a:hover {
+    color: var(--color-text-main);
+    text-decoration: underline;
+  }
+
+  .collection-hero-banner__breadcrumb-sep {
+    color: var(--color-bg-card);
+  }
+
+  /* Title */
+  .collection-hero-banner__title {
+    font-weight: 600;
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    color: var(--color-bg-card);
+    margin: 0;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Subtitle/Product Count */
+  .collection-hero-banner__subtitle {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    color: var(--color-bg-card);
+    margin-top: 0.3rem;
+    font-weight: 500;
+  }
+  .img-title {
+    display: flex;
+    /* align-items: center; */
+    gap: 2.5rem;
+    margin-top: 10px;
+  }
+  .img-title img {
+    border-radius: 10px;
+    background: white;
+    padding: 10px;
+    object-fit: contain;
+    width: 120px;
+    height: 120px;
+  }
+  .border-top {
+    --tw-bg-opacity: 1;
+    background-color: white;
+
+    width: 2.5rem;
+
+    height: 0.25rem;
+
+    margin-bottom: 0.75rem;
+  }
+  .title-total-prod {
+    margin-top: 15px;
+  }
+  @media screen and (max-width: 1050px) {
+    .collection-hero-banner__wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      row-gap: 1.5rem;
+    }
+  }
+
+  /* Tablet Breakpoint (750px) */
+  @media screen and (max-width: 749px) {
+    .collection-hero-banner__wrapper {
+      padding: 1.5rem 0;
+    }
+
+    .collection-hero-banner__image-box {
+      width: 120px;
+      height: 120px;
+    }
+
+    .collection-hero-banner__title {
+      font-size: 1.8rem;
+    }
+    .img-title img {
+      width: 100px;
+      height: 100px;
+    }
+    .img-title {
+      gap: 2rem;
+    }
+  }
+
+  @media screen and (max-width: 479px) {
+    .collection-hero-banner__wrapper {
+      flex-direction: column;
+      gap: 1.25rem;
+      padding: 1.25rem 0;
+    }
+    .collection-hero-banner__image-box {
+      width: 100px;
+      height: 100px;
+      align-self: flex-start;
+    }
+    .img-title img {
+      width: 90px;
+      height: 90px;
+    }
+
+    .img-title {
+      gap: 1.5rem;
+    }
+  }
+
+  @media screen and (min-width: 1200px) {
+    .collection-hero-banner__wrapper {
+      padding: 3rem 0;
+      gap: 3rem;
+    }
+
+    .collection-hero-banner__image-box {
+      width: 160px;
+      height: 160px;
+    }
+
+    .collection-hero-banner__title {
+      font-size: 2.5rem;
+    }
+  }
+{%- endstyle -%}
+
+<!-- Responsive Collection Hero Banner -->
+<section
+  class="collection-hero-banner page-width"
+  {% if settings.animations_reveal_on_scroll %}
+    data-scroll-trigger
+  {% endif %}
+>
+  <div class="collection-hero-banner__wrapper" data-hero-section-id="{{ section.id }}">
+    {%- if section.settings.show_collection_image and collection.image -%}
+      <div class="collection-hero-banner__image-box">
+        <img
+          srcset="
+            {%- if collection.image.width >= 100 -%}{{ collection.image | image_url: width: 100 }} 100w,{%- endif -%}
+            {%- if collection.image.width >= 160 -%}{{ collection.image | image_url: width: 160 }} 160w,{%- endif -%}
+            {%- if collection.image.width >= 200 -%}{{ collection.image | image_url: width: 200 }} 200w,{%- endif -%}
+            {{ collection.image | image_url }} {{ collection.image.width }}w
+          "
+          src="{{ collection.image | image_url: width: 160 }}"
+          sizes="(min-width: 1200px) 160px, (min-width: 750px) 140px, 100px"
+          alt="{{ collection.image.alt | escape }}"
+          loading="eager"
+          width="{{ collection.image.width }}"
+          height="{{ collection.image.height }}"
+        >
+      </div>
+    {%- endif -%}
+
+    <div class="collection-hero-banner__content">
+      <!-- Breadcrumb Navigation -->
+      <nav class="collection-hero-banner__breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span>/</span>
+        <span>{{ collection.title | escape }}</span>
+      </nav>
+      <div class="img-title">
+        {% if collection.image != blank %}
+          <img
+            src="{{ collection.image | image_url }}"
+            alt="Separator"
+            loading="lazy"
+            height="auto"
+            width="auto"
+          >
+        {% else %}
+          <img
+            src="{{ 'placeholder-images-image_large.webp' | asset_url }}"
+            alt="Separator"
+            loading="lazy"
+            height="auto"
+            width="auto"
+          >
+          {% comment %} {{ 'image' | placeholder_svg_tag }} {% endcomment %}
+        {% endif %}
+
+        <div class="title-total-prod">
+          <span class="border-top"></span>
+          <h1 class="collection-hero-banner__title">
+            {{- collection.title | escape -}}
+          </h1>
+
+          <!-- Product Count / Subtitle -->
+          {%- if section.settings.show_product_count -%}
+            <p class="collection-hero-banner__subtitle">
+              {{ collection.products_count }}
+              {%- if collection.products_count == 1 -%}
+                Product
+              {%- else -%}
+                Products
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    {% assign is_b2b = false %}
+    {% if customer and customer.b2b? %}
+      {% assign is_b2b = true %}
+    {% endif %}
+
+    {% render 'order-by-sku', is_b2b: is_b2b %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Hero Banner",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "default": true,
+      "label": "Show collection image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "default": true,
+      "label": "Show product count"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "default": false,
+      "label": "Show collection description"
+    }
+  ]
+}
+{% endschema %}

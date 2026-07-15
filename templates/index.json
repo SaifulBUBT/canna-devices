@@ -1,0 +1,880 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_section": {
+      "type": "hero-section",
+      "blocks": {
+        "stat_card_alt_q8jKC4": {
+          "type": "stat_card_alt",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/NATURE_S-CARE-CO._8331afd9-fdc2-436a-b4d8-9fd5d1ed7b47.jpg"
+          }
+        },
+        "stat_card_alt_y3VJDm": {
+          "type": "stat_card_alt",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Hatch_c9747e75-eb71-4985-9f9c-95eb796b4ee8.webp"
+          }
+        },
+        "stat_card_alt_AezUTQ": {
+          "type": "stat_card_alt",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Ascend.webp"
+          }
+        },
+        "stat_card_alt_brbdgP": {
+          "type": "stat_card_alt",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Zenleaf.webp"
+          }
+        },
+        "stat_card_P3iiLe": {
+          "type": "stat_card",
+          "settings": {
+            "icon": "🏛️",
+            "feature": "Est. 2015",
+            "subtitle": "Illinois -> Nationwide"
+          }
+        },
+        "stat_card_KLcpBH": {
+          "type": "stat_card",
+          "settings": {
+            "icon": "📦",
+            "feature": "500+",
+            "subtitle": "Products & Growing"
+          }
+        },
+        "stat_card_wDp9bf": {
+          "type": "stat_card",
+          "settings": {
+            "icon": "🇺🇸",
+            "feature": "USA Made",
+            "subtitle": "House Brand Glass"
+          }
+        },
+        "stat_card_W3LqE3": {
+          "type": "stat_card",
+          "settings": {
+            "icon": "⚡",
+            "feature": "<24h",
+            "subtitle": "Avg Ship Time"
+          }
+        }
+      },
+      "block_order": [
+        "stat_card_alt_q8jKC4",
+        "stat_card_alt_y3VJDm",
+        "stat_card_alt_AezUTQ",
+        "stat_card_alt_brbdgP",
+        "stat_card_P3iiLe",
+        "stat_card_KLcpBH",
+        "stat_card_wDp9bf",
+        "stat_card_W3LqE3"
+      ],
+      "settings": {
+        "eyebrow_text": "Built for Dispensaries Nationwide",
+        "hero_title": "Your Dispensary's<br>One-Stop Source for",
+        "hero_highlight": "Premium Accessories",
+        "hero_description": "Built for cannabis dispensaries: massive assortment, retail-ready packaging, excellent price points, and shipping you can count on.",
+        "show_primary_cta": true,
+        "primary_button_label": "Apply for Wholesale",
+        "primary_button_link": "shopify://pages/wholesale-application",
+        "show_secondary_cta": true,
+        "secondary_button_label": "Existing Customer? Login",
+        "secondary_button_link": "",
+        "show_proof_row_1": true,
+        "proof_row_1_text": "Hundreds of dispensaries <span class=\"proof-muted\">trust CannaDevices</span>",
+        "show_proof_row_2": false,
+        "proof_row_2_text": "<span class=\"proof-muted\">Rated 4.9/5 -</span> \"Best wholesale partner we've had\""
+      }
+    },
+    "trusted-by-dispensaries": {
+      "type": "trusted-by-dispensaries",
+      "blocks": {
+        "value_prop_JekUzx": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "👤",
+            "title": "Dedicated Rep",
+            "description": "Your own account manager who knows your store, suggests inventory levels, and picks up the phone."
+          }
+        },
+        "value_prop_qMcPnX": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "⚡",
+            "title": "Lightning Ordering",
+            "description": "Quick-add from any page. Saved shopping lists. One-click reorder from past orders. Built for speed."
+          }
+        },
+        "value_prop_Wa7ypV": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "📋",
+            "title": "Quotes & Net Terms",
+            "description": "Request bulk quotes. Pay on Net 30/60. Flexible invoicing that works for your dispensary's cash flow."
+          }
+        },
+        "value_prop_q6Y9e7": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "📊",
+            "title": "Smart Sort AI",
+            "description": "Products sorted by what sells at stores like yours. Data-driven dispensary purchasing intelligence."
+          }
+        },
+        "brand_WP6FjJ": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Nuera.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_pH9whH": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/NATURE_S-CARE-CO._8331afd9-fdc2-436a-b4d8-9fd5d1ed7b47.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_h78EA3": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Hatch_c9747e75-eb71-4985-9f9c-95eb796b4ee8.webp",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_tGWPmG": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Ascend.webp",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_Tq6GgX": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Zenleaf.webp",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_KEdMxj": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/MEDMEN-Brand_9d2a625f-f178-4357-a7bd-849d879a9fd2.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_e7P8iR": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Verilife.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_XBpnPR": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Earth_Med_70c81505-e4d1-4114-8c81-6d172baacc6a.webp",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_mxpCMA": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Maribis-of-Chicago.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_FPraLe": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Ruckus.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_E8EEJe": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Windy.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_cJ6ALE": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Green-Thumb.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_wiD4zg": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Herbology.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_Tgx7kh": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Verano-Holdings.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_gDTFt7": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Consume-Cannabis.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_MjRTfz": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Muv.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_Xttz9y": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/The-Happy-Canabich.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_6AkN77": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/redmondss-first-cannabis-market-always-greener-logo.webp",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_TwQFtc": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Rise.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_aRQePD": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Cannabist---Williamsburg.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        },
+        "brand_Db6tjP": {
+          "type": "brand",
+          "settings": {
+            "dispensaries_logo": "shopify://shop_images/Mission.jpg",
+            "logo_width": 120,
+            "logo_height": 100
+          }
+        }
+      },
+      "block_order": [
+        "value_prop_JekUzx",
+        "value_prop_qMcPnX",
+        "value_prop_Wa7ypV",
+        "value_prop_q6Y9e7",
+        "brand_WP6FjJ",
+        "brand_pH9whH",
+        "brand_h78EA3",
+        "brand_tGWPmG",
+        "brand_Tq6GgX",
+        "brand_KEdMxj",
+        "brand_e7P8iR",
+        "brand_XBpnPR",
+        "brand_mxpCMA",
+        "brand_FPraLe",
+        "brand_E8EEJe",
+        "brand_cJ6ALE",
+        "brand_wiD4zg",
+        "brand_Tgx7kh",
+        "brand_gDTFt7",
+        "brand_MjRTfz",
+        "brand_Xttz9y",
+        "brand_6AkN77",
+        "brand_TwQFtc",
+        "brand_aRQePD",
+        "brand_Db6tjP"
+      ],
+      "settings": {
+        "kicker": "Trusted by dispensaries & MSOs coast to coast",
+        "show_value_props": false
+      }
+    },
+    "shop-by-category": {
+      "type": "shop-by-category",
+      "blocks": {
+        "category_rNg3MT": {
+          "type": "category",
+          "settings": {
+            "collection": "novelties",
+            "title_override": ""
+          }
+        },
+        "category_8cgbmE": {
+          "type": "category",
+          "settings": {
+            "collection": "smokers-travel-kits",
+            "title_override": ""
+          }
+        },
+        "category_YdpTBM": {
+          "type": "category",
+          "settings": {
+            "collection": "vaporizers",
+            "title_override": ""
+          }
+        },
+        "category_DT9FYc": {
+          "type": "category",
+          "settings": {
+            "collection": "waterpipes",
+            "title_override": ""
+          }
+        },
+        "category_aP4WgG": {
+          "type": "category",
+          "settings": {
+            "collection": "bangers-and-dab-nails",
+            "title_override": ""
+          }
+        },
+        "category_aj9aMe": {
+          "type": "category",
+          "settings": {
+            "collection": "carb-caps",
+            "title_override": ""
+          }
+        },
+        "category_DbBrVV": {
+          "type": "category",
+          "settings": {
+            "collection": "bong-bowls",
+            "title_override": ""
+          }
+        },
+        "category_emyxHh": {
+          "type": "category",
+          "settings": {
+            "collection": "dab-tools",
+            "title_override": ""
+          }
+        },
+        "category_cYLNnk": {
+          "type": "category",
+          "settings": {
+            "collection": "hand-pipes",
+            "title_override": ""
+          }
+        },
+        "category_WLx4W9": {
+          "type": "category",
+          "settings": {
+            "collection": "ash-and-reclaim-catchers",
+            "title_override": ""
+          }
+        },
+        "category_FH47Pf": {
+          "type": "category",
+          "settings": {
+            "collection": "adapters-and-downstems",
+            "title_override": ""
+          }
+        },
+        "category_aPB3dk": {
+          "type": "category",
+          "settings": {
+            "collection": "dugouts-and-one-hitters",
+            "title_override": ""
+          }
+        },
+        "category_jjyN8z": {
+          "type": "category",
+          "settings": {
+            "collection": "nectar-collectors",
+            "title_override": ""
+          }
+        },
+        "category_aXpnwm": {
+          "type": "category",
+          "settings": {
+            "collection": "stash-and-storage",
+            "title_override": ""
+          }
+        },
+        "category_kxhAk6": {
+          "type": "category",
+          "settings": {
+            "collection": "dab-inserts",
+            "title_override": ""
+          }
+        },
+        "category_9YqA9w": {
+          "type": "category",
+          "settings": {
+            "collection": "odor-eliminators",
+            "title_override": ""
+          }
+        },
+        "category_gwmmmy": {
+          "type": "category",
+          "settings": {
+            "collection": "cleaning-supplies",
+            "title_override": ""
+          }
+        },
+        "category_L8UUFX": {
+          "type": "category",
+          "settings": {
+            "collection": "ashtrays",
+            "title_override": ""
+          }
+        },
+        "category_KUdmkR": {
+          "type": "category",
+          "settings": {
+            "collection": "dab-stations",
+            "title_override": ""
+          }
+        },
+        "category_mQ9JTB": {
+          "type": "category",
+          "settings": {
+            "collection": "display-stands",
+            "title_override": ""
+          }
+        },
+        "category_qiFcrV": {
+          "type": "category",
+          "settings": {
+            "collection": "torches-and-lighters",
+            "icon_image": "shopify://shop_images/lighter---torch.jpg",
+            "title_override": ""
+          }
+        },
+        "category_Nqhe6c": {
+          "type": "category",
+          "settings": {
+            "collection": "rolling-supplies",
+            "title_override": ""
+          }
+        },
+        "category_fRPpFx": {
+          "type": "category",
+          "settings": {
+            "collection": "grinders",
+            "title_override": ""
+          }
+        },
+        "category_MnmNUa": {
+          "type": "category",
+          "settings": {
+            "collection": "puffco-accessories",
+            "title_override": ""
+          }
+        },
+        "category_VRrmii": {
+          "type": "category",
+          "settings": {
+            "collection": "digital-scales",
+            "title_override": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_rNg3MT",
+        "category_8cgbmE",
+        "category_YdpTBM",
+        "category_DT9FYc",
+        "category_aP4WgG",
+        "category_aj9aMe",
+        "category_DbBrVV",
+        "category_emyxHh",
+        "category_cYLNnk",
+        "category_WLx4W9",
+        "category_FH47Pf",
+        "category_aPB3dk",
+        "category_jjyN8z",
+        "category_aXpnwm",
+        "category_kxhAk6",
+        "category_9YqA9w",
+        "category_gwmmmy",
+        "category_L8UUFX",
+        "category_KUdmkR",
+        "category_mQ9JTB",
+        "category_qiFcrV",
+        "category_Nqhe6c",
+        "category_fRPpFx",
+        "category_MnmNUa",
+        "category_VRrmii"
+      ],
+      "settings": {
+        "kicker": "Explore",
+        "heading": "Shop by Category",
+        "view_all_label": "View All",
+        "view_all_link": "shopify://collections"
+      }
+    },
+    "new-arrival": {
+      "type": "new-arrival",
+      "settings": {
+        "kicker": "Just dropped",
+        "heading": "New Arrivals",
+        "view_all_label": "View all",
+        "collection": "new-arrivals",
+        "products_to_show": "4"
+      }
+    },
+    "top-brand": {
+      "type": "top-brand",
+      "blocks": {
+        "right_logo_yypMt4": {
+          "type": "right_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Honeybee-Herb.jpg",
+            "collection": "honeybee-herb"
+          }
+        },
+        "right_logo_7KVKVF": {
+          "type": "right_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Fujima_fd399624-56c4-4bd1-899c-04187475974f.avif",
+            "collection": "fujima"
+          }
+        },
+        "right_logo_xWEWkx": {
+          "type": "right_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/king-palim.avif",
+            "collection": "king-palm"
+          }
+        },
+        "right_logo_U9q3th": {
+          "type": "right_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/infinity.avif",
+            "collection": "infyniti-scales"
+          }
+        },
+        "right_logo_nwhMtN": {
+          "type": "right_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/BobMarley.avif",
+            "collection": "bob-marley"
+          }
+        },
+        "right_logo_RqbpfL": {
+          "type": "right_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Bic-logo.avif",
+            "collection": "bic"
+          }
+        },
+        "right_logo_A3HHUe": {
+          "type": "right_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/clipper.avif",
+            "collection": "clipper"
+          }
+        },
+        "left_logo_n3Xreq": {
+          "type": "left_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Boveda.avif",
+            "collection": "boveda"
+          }
+        },
+        "left_logo_fqtVdt": {
+          "type": "left_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Doob-Tubes.avif",
+            "collection": "doob-tubes"
+          }
+        },
+        "left_logo_P3L7Hw": {
+          "type": "left_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Dip-Devices.avif",
+            "collection": ""
+          }
+        },
+        "left_logo_DeQJHx": {
+          "type": "left_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Elements.avif",
+            "collection": "elements"
+          }
+        },
+        "left_logo_y3kJwQ": {
+          "type": "left_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Eagle.avif",
+            "collection": "eagle"
+          }
+        },
+        "left_logo_XQVfPx": {
+          "type": "left_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Ez-wider.avif",
+            "collection": "ez-wider"
+          }
+        }
+      },
+      "block_order": [
+        "right_logo_yypMt4",
+        "right_logo_7KVKVF",
+        "right_logo_xWEWkx",
+        "right_logo_U9q3th",
+        "right_logo_nwhMtN",
+        "right_logo_RqbpfL",
+        "right_logo_A3HHUe",
+        "left_logo_n3Xreq",
+        "left_logo_fqtVdt",
+        "left_logo_P3L7Hw",
+        "left_logo_DeQJHx",
+        "left_logo_y3kJwQ",
+        "left_logo_XQVfPx"
+      ],
+      "settings": {
+        "kicker": "Our Partners",
+        "heading": "Top Brands",
+        "view_all_label": "View All ->",
+        "view_all_link": ""
+      }
+    },
+    "b2b-power-toolbar": {
+      "type": "b2b-power-toolbar",
+      "blocks": {
+        "feature_kKDpDy": {
+          "type": "feature",
+          "settings": {
+            "icon_text": "📋",
+            "title": "Shopping Lists",
+            "copy": "Save your go-to products as reorder lists. One click to add your usual order to cart.",
+            "tag": "SparkLayer",
+            "accent": "green"
+          }
+        },
+        "feature_RRKjGj": {
+          "type": "feature",
+          "settings": {
+            "icon_text": "👥",
+            "title": "Team Ordering",
+            "copy": "Owner, manager, and budtenders all access wholesale with role-based permissions.",
+            "tag": "Enterprise",
+            "accent": "indica"
+          }
+        },
+        "feature_LLw9Ln": {
+          "type": "feature",
+          "settings": {
+            "icon_text": "💳",
+            "title": "Flexible Payment",
+            "copy": "Card, Net 30, Net 60, or invoice. Choose what works for your cash flow.",
+            "tag": "SparkLayer",
+            "accent": "green"
+          }
+        },
+        "feature_rdGx3Q": {
+          "type": "feature",
+          "settings": {
+            "icon_text": "📊",
+            "title": "Order Analytics",
+            "copy": "Order history, spend trends, and regional bestsellers — stock smarter.",
+            "tag": "Enterprise",
+            "accent": "fire"
+          }
+        },
+        "feature_hYgGbk": {
+          "type": "feature",
+          "settings": {
+            "icon_text": "🔄",
+            "title": "Quick Reorder",
+            "copy": "One click to repeat any past order. Products at your wholesale pricing. 10 seconds.",
+            "tag": "SparkLayer",
+            "accent": "green"
+          }
+        },
+        "feature_H9Geq6": {
+          "type": "feature",
+          "settings": {
+            "icon_text": "💬",
+            "title": "Request a Quote",
+            "copy": "Submit bulk quote requests from cart. Your rep sends custom pricing within hours.",
+            "tag": "Enterprise",
+            "accent": "indica"
+          }
+        }
+      },
+      "block_order": [
+        "feature_kKDpDy",
+        "feature_RRKjGj",
+        "feature_LLw9Ln",
+        "feature_rdGx3Q",
+        "feature_hYgGbk",
+        "feature_H9Geq6"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "⚡Powered by SparkLayer Enterprise",
+        "heading_prefix": "Your",
+        "heading_accent": "B2B Ordering",
+        "heading_suffix": "Superpower",
+        "description": "Every tool your dispensary needs to order fast, manage inventory, and grow."
+      }
+    },
+    "trusted-by": {
+      "type": "trusted-by",
+      "blocks": {
+        "review_fDYqnN": {
+          "type": "review",
+          "settings": {
+            "stars": "★★★★★",
+            "rating_label": "5 out of 5 stars",
+            "quote": "CannaDevices is our go-to. Quality American-made glass at prices that make sense.",
+            "author": "Green Leaf Dispensary",
+            "location": "Tampa, FL",
+            "initials": "GL",
+            "accent": "green"
+          }
+        },
+        "review_LmVBJB": {
+          "type": "review",
+          "settings": {
+            "stars": "★★★★★",
+            "rating_label": "5 out of 5 stars",
+            "quote": "The reorder feature saves us 30 minutes every week. Log in, one click, adjust quantities, done. Wish we switched sooner",
+            "author": "MedHigh Collective",
+            "location": "Chicago, IL",
+            "initials": "MH",
+            "accent": "indica"
+          }
+        },
+        "review_4EmedH": {
+          "type": "review",
+          "settings": {
+            "stars": "★★★★★",
+            "rating_label": "5 out of 5 stars",
+            "quote": "Budtender guides in every box. Our staff can explain products to patients now. Glass accessory sales up 30% since switching",
+            "author": "NorthWest Wellness",
+            "location": "Portland, OR",
+            "initials": "NW",
+            "accent": "fire"
+          }
+        }
+      },
+      "block_order": [
+        "review_fDYqnN",
+        "review_LmVBJB",
+        "review_4EmedH"
+      ],
+      "disabled": true,
+      "settings": {
+        "kicker": "Real Reviews",
+        "heading": "Trusted by Dispensaries"
+      }
+    },
+    "wholesale_cta_banner_fyFjKT": {
+      "type": "wholesale-cta-banner",
+      "name": "Wholesale cta banner",
+      "settings": {
+        "badge_text": "WHOLESALE PROGRAM",
+        "heading": "Ready to Grow Your Business?",
+        "description": "Join countless of successful retailers who trust CannaDevices for premium glassware. Get exclusive wholesale pricing, priority support, and access to our full catalog.",
+        "register-btn-text": "Register Now",
+        "register-btn-link": "shopify://pages/wholesale-application",
+        "wholesale-btn-text": "Wholesale Login",
+        "wholesale-btn-link": "",
+        "stat_1_label": "NO MOQs",
+        "stat_2_value": "Shipping In 1 Day",
+        "stat_2_label": "Fast Shipping",
+        "stat_3_value": "4.5K+",
+        "stat_3_label": "Products",
+        "stat_4_label": "Nation Wide Service"
+      }
+    },
+    "get-started": {
+      "type": "get-started",
+      "blocks": {
+        "step_MDArjk": {
+          "type": "step",
+          "settings": {
+            "step_number": "1",
+            "title": "Register",
+            "caption": "No purchase required"
+          }
+        },
+        "step_DPAAbz": {
+          "type": "step",
+          "settings": {
+            "step_number": "2",
+            "title": "Get Approved",
+            "caption": "Same-day approvals"
+          }
+        },
+        "step_ipKNkc": {
+          "type": "step",
+          "settings": {
+            "step_number": "3",
+            "title": "Start Ordering",
+            "caption": "3K+ products"
+          }
+        }
+      },
+      "block_order": [
+        "step_MDArjk",
+        "step_DPAAbz",
+        "step_ipKNkc"
+      ],
+      "settings": {
+        "heading": "Get Started in 3 Steps",
+        "sub_heading": "3 Steps",
+        "description": "Join hundreds of dispensaries who trust CannaDevices for premium accessories and white-glove service.",
+        "button_label": "Apply for wholesale account",
+        "button_link": "shopify://pages/wholesale-application"
+      }
+    }
+  },
+  "order": [
+    "hero_section",
+    "trusted-by-dispensaries",
+    "shop-by-category",
+    "new-arrival",
+    "top-brand",
+    "b2b-power-toolbar",
+    "trusted-by",
+    "wholesale_cta_banner_fyFjKT",
+    "get-started"
+  ]
+}

@@ -1,0 +1,15 @@
+<li {{ block.shopify_attributes }}>
+  {%- assign logo_collection = block.settings.collection -%}
+  {%- if logo_collection != blank -%}<a href="{{ logo_collection.url }}">{%- endif -%}
+    {%- if block.settings.logo_image != blank -%}
+      {%- assign logo_alt = block.settings.logo_image.alt | default: logo_collection.title | default: 'Brand logo' -%}
+      {{
+        block.settings.logo_image
+        | image_url: width: 250
+        | image_tag: loading: 'lazy', alt: logo_alt, width: 250, height: 250
+      }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'tb-logo-placeholder' }}
+    {%- endif -%}
+  {%- if logo_collection != blank -%}</a>{%- endif -%}
+</li>

@@ -1,0 +1,916 @@
+{%- assign card_product = product | default: null -%}
+{%- style -%}
+  :root {
+    --angle: 45deg;
+    --opacity: 0.5;
+  }
+
+  .medus-card {
+    padding: 2rem;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background: rgb(255 255 255 / var(--opacity));
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    position: relative;
+    overflow: visible;
+    z-index: 0;
+  }
+
+  @property --opacity {
+    syntax: '<number>';
+    initial-value: 0.5;
+    inherits: false;
+  }
+
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  @keyframes rotate {
+    to {
+      --angle: 360deg;
+    }
+  }
+
+  @keyframes opacityChange {
+    to {
+      --opacity: 1;
+    }
+  }
+
+  @keyframes neonFlash {
+    0% {
+      background-color: rgb(255 255 255 / 0.5);
+      box-shadow: 0 0 10px rgba(255, 225, 53, 0), 0 0 20px rgba(255, 165, 0, 0);
+    }
+    50% {
+      background-color: #ffffd2;
+      box-shadow: 0 0 5px rgb(239 224 134 / 60%), 0 0 16px rgb(231 190 115 / 40%);
+    }
+    100% {
+      background-color: rgb(255 255 255 / 0.5);
+      box-shadow: 0 0 10px rgba(255, 225, 53, 0), 0 0 20px rgba(255, 165, 0, 0);
+    }
+  }
+
+  .medus-card.is-animating {
+    animation: opacityChange 2.4s forwards;
+    /* animation: rotate 2.4s linear forwards, opacityChange 2.4s forwards; */
+    opacity: 1;
+  }
+
+  .medus-card.is-animating::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 12px;
+    padding: 2px;
+    background: conic-gradient(
+      from var(--angle),
+      rgba(255, 70, 70, 0) 180deg,
+      rgba(255, 105, 180, 0.75) 215deg,
+      rgba(156, 81, 255, 0) 270deg,
+      #ffffff 270deg 360deg
+    );
+    z-index: -1;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: rotate 2.4s linear forwards;
+  }
+
+  .medus-card.neon-flash {
+    animation: neonFlash 0.6s ease-in-out forwards;
+  }
+
+  article.medus-card.active-ssss {
+    background-color: #ffffd2;
+    box-shadow: 0 0 5px rgb(239 224 134 / 60%), 0 0 16px rgb(231 190 115 / 40%);
+  }
+
+  .medus-card__row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-right: 0;
+  }
+
+  .medus-card__link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .medus-card__media {
+    border-radius: 10px;
+    background: #f7f7f7;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .medus-card__media-image {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+  }
+  .medus-card__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .medus-card__title {
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 40ch;
+  }
+  .medus-card__title-vertical {
+    width: 25ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .medus-card__brand {
+    font-size: 14px;
+    line-height: 1;
+    color: #6b7280;
+    margin: 2px 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 30ch;
+  }
+
+  #product-grid > .grid__item:nth-child(4n + 1) .medus-card__brand,
+  .na__grid > .medus-card:nth-child(4n + 1) .medus-card__brand {
+    /* color: var(--indica-600); */
+    color: var(--color-text-muted);
+  }
+
+  #product-grid > .grid__item:nth-child(4n + 2) .medus-card__brand,
+  .na__grid > .medus-card:nth-child(4n + 2) .medus-card__brand {
+    /* color: var(--fire-600); */
+    color: var(--color-text-muted);
+  }
+
+  #product-grid > .grid__item:nth-child(4n + 3) .medus-card__brand,
+  .na__grid > .medus-card:nth-child(4n + 3) .medus-card__brand {
+    /* color: var(--green-700); */
+    color: var(--color-text-muted);
+  }
+
+  #product-grid > .grid__item:nth-child(4n + 4) .medus-card__brand,
+  .na__grid > .medus-card:nth-child(4n + 4) .medus-card__brand {
+    /* color: var(--sativa-700); */
+    color: var(--color-text-muted);
+  }
+
+  .medus-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #9ca3af;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .medus-card__heart-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    padding: 0;
+    background: white;
+    color: #9ca3af;
+    cursor: pointer;
+  }
+
+  .medus-card__heart-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    pointer-events: auto;
+  }
+
+  .medus-card__heart-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .medus-card__heart-icon svg {
+    stroke: currentColor;
+    height: 18px;
+    width: 18px;
+  }
+  .medus-card__heart-button.is-in-cart .medus-card__heart-icon .cls-1 {
+    fill: #22c55e !important;
+  }
+
+  .medus-card__heart-tooltip {
+    position: absolute;
+    right: 40px;
+    /* top: calc(100% + 8px); */
+    top: 0;
+    min-width: 200px;
+    max-width: 240px;
+    background: #1f2937;
+    border-radius: 6px;
+    padding: 7px 10px;
+    box-shadow: 0 4px 14px rgba(17, 24, 39, 0.25);
+    font-size: 12px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.4;
+    white-space: normal;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    z-index: 40;
+  }
+
+  .medus-card__heart-button:hover .medus-card__heart-tooltip,
+  .medus-card__heart-button:focus-visible .medus-card__heart-tooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .medus-card__options {
+    border: none;
+    margin-top: 0;
+  }
+
+  .medus-card__options[open] {
+    margin-top: 10px;
+  }
+
+  .medus-card__summary {
+    position: absolute;
+    top: 35px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    list-style: none;
+    color: #9ca3af;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .medus-card__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .medus-card__chev {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s ease;
+  }
+
+  details[open] .medus-card__chev {
+    transform: rotate(180deg);
+  }
+
+  .medus-card__options-body {
+    margin-top: 12px;
+    padding: 12px 0 4px;
+    border-top: 1px solid #9ca3af;
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .medus-card__options-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .medus-card__option-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #9ca3af;
+    position: relative;
+  }
+
+  .medus-card__option-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .medus-card__option-image {
+    width: 70px;
+    height: 70px;
+    border-radius: 8px;
+    background: #f7f7f7;
+    object-fit: contain;
+    display: block;
+  }
+
+  .medus-card__option-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .medus-card__option-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #9ca3af;
+  }
+
+  .medus-card__option-divider {
+    width: 120px;
+    height: 1px;
+    background: #e5e7eb;
+  }
+
+  .medus-card__option-lock {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .medus-card__option-lock-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+    z-index: 10;
+  }
+  .medus-card__option-lock-wrap:hover .medus-card__lock-tooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .medus-card__lock-tooltip {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%) translateX(-8px);
+    /* small gap */
+    min-width: 240px;
+    max-width: 280px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    z-index: 20;
+  }
+
+  .medus-card__option-lock-wrap:focus-within .medus-card__lock-tooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .medus-card__lock-tooltip .b2b-info-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f4f8f7;
+    border: 1px solid #cfe0db;
+    padding: 8px 10px;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(17, 24, 39, 0.12);
+  }
+
+  .medus-card__lock-tooltip .info-icon {
+    font-size: 18px;
+    width: 22px;
+  }
+
+  .medus-card__lock-tooltip .b2b-customer-info {
+    font-size: 12px;
+    font-weight: 500;
+    color: #4b5563;
+    margin: 0;
+  }
+
+  .medus-card__options-row {
+    display: flex;
+    gap: 6px;
+    margin: 6px 0 0;
+    flex-wrap: wrap;
+  }
+
+  .medus-card__option-label {
+    font-weight: 600;
+    color: #111827;
+  }
+  .option-mhi {
+    display: block;
+  }
+
+  @media screen and (max-width: 1350px) {
+    .medus-card__title-vertical {
+      width: 20ch;
+    }
+  }
+  @media screen and (max-width: 1300px) {
+    .medus-card__title {
+      width: 30ch;
+    }
+    .medus-card__title-vertical {
+      width: 18ch;
+    }
+
+    .medus-card__brand {
+      width: 25ch;
+    }
+  }
+  @media screen and (max-width: 1250px) {
+    .medus-card__title-vertical {
+      width: 16ch;
+    }
+  }
+  @media screen and (max-width: 1180px) {
+    .medus-card__summary {
+      top: 30px;
+    }
+    .medus-card__title {
+      width: 25ch;
+    }
+    .medus-card__brand {
+      width: 20ch;
+    }
+    .medus-card__link {
+      gap: 10px;
+    }
+    .medus-card__media-image {
+      width: 70px;
+      height: 70px;
+    }
+    .medus-card__option-left {
+      gap: 5px;
+    }
+    .medus-card__option-image {
+      width: 60px;
+      height: 60px;
+    }
+    .medus-card__title-vertical {
+      width: 14ch;
+    }
+  }
+  @media screen and (max-width: 1100px) {
+    .medus-card__title-vertical {
+      width: 12ch;
+    }
+  }
+
+  @media screen and (max-width: 1050px) {
+    .medus-card__summary {
+      top: 25px;
+    }
+    .medus-card__title {
+      width: 20ch;
+    }
+    .medus-card__title-vertical {
+      width: 40ch;
+    }
+
+    .medus-card__brand {
+      width: 15ch;
+    }
+  }
+  @media screen and (max-width: 950px) {
+    .option-mhi {
+      display: none;
+    }
+    .medus-card__title-vertical {
+      width: 30ch;
+    }
+  }
+
+  @media screen and (max-width: 800px) {
+    .medus-card__title {
+      width: 16ch;
+    }
+    .medus-card__title-vertical {
+      width: 25ch;
+    }
+
+    .medus-card__brand {
+      width: 14ch;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .medus-card__title-vertical {
+      width: 40ch;
+    }
+    .option-mhi {
+      display: block;
+    }
+
+    .medus-card__title {
+      width: 30ch;
+    }
+    .medus-card__brand {
+      width: 20ch;
+    }
+    .medus-card__lock-tooltip {
+      right: 0;
+      left: auto;
+      top: calc(100% + 8px);
+      transform: none;
+    }
+
+    .medus-card__actions {
+      align-self: flex-start;
+    }
+
+    .medus-card__options-list {
+      padding-left: 0;
+    }
+
+    .medus-card__option-divider {
+      width: 72px;
+    }
+  }
+  @media screen and (max-width: 560px) {
+    .medus-card__title {
+      width: 22ch;
+    }
+    .medus-card__title-vertical {
+      width: 22ch;
+    }
+  }
+
+  @media screen and (max-width: 500px) {
+    .medus-card__title {
+      width: 20ch;
+      font-size: 14px;
+    }
+    .medus-card__title-vertical {
+      width: 20ch;
+    }
+    .medus-card__brand {
+      width: 15ch;
+    }
+    .medus-card__media-image {
+      width: 60px;
+      height: 60px;
+    }
+    .medus-card__option-image {
+      width: 50px;
+      height: 50px;
+    }
+  }
+  @media screen and (max-width: 430px) {
+    .option-mhi {
+      display: none;
+    }
+  }
+  @media screen and (max-width: 370px) {
+    .medus-card__title {
+      width: 17ch;
+    }
+    .medus-card__title-vertical {
+      width: 17ch;
+    }
+    .medus-card__brand {
+      width: 14ch;
+    }
+  }
+  @media screen and (max-width: 350px) {
+    .medus-card__title {
+      width: 14ch;
+    }
+    .medus-card__title-vertical {
+      width: 14ch;
+    }
+    .medus-card__brand {
+      width: 12ch;
+    }
+  }
+{%- endstyle -%}
+
+{%- comment -%}
+  Global, event-delegated behaviour for medus cards. Rendered once via the
+  `styles_only` call in the section. Because it delegates on the document instead
+  of using per-card listeners, it also works for cards injected later by the
+  cursor/infinite-scroll pagination (importNode-inserted <script> tags never
+  execute, so per-card scripts would not run for those cards).
+{%- endcomment -%}
+{%- if styles_only -%}
+  <script>
+    (function () {
+      if (window.__medusCardDelegationInit) return;
+      window.__medusCardDelegationInit = true;
+
+      var ANIMATION_DURATION = 2000;
+      var NEON_FLASH_DELAY = ANIMATION_DURATION + 600;
+      var cardTimeouts = new WeakMap();
+
+      function clearCardTimeouts(card) {
+        (cardTimeouts.get(card) || []).forEach(clearTimeout);
+        cardTimeouts.set(card, []);
+      }
+
+      // Hover animation.
+      // mouseenter does not bubble, so it can't be delegated reliably. Use
+      // mouseover (which bubbles) and only start when the pointer crosses INTO
+      // the card from outside it (relatedTarget check = mouseenter semantics).
+      document.addEventListener('mouseover', function (e) {
+        var card = e.target && e.target.closest ? e.target.closest('.medus-card') : null;
+        if (!card) return;
+
+        // Ignore pointer movement that stays within the same card.
+        if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+
+        var details = card.querySelector('.medus-card__options');
+        if (details && details.hasAttribute('open')) return;
+
+        clearCardTimeouts(card);
+        card.classList.remove('neon-flash');
+        card.classList.add('is-animating');
+
+        var t1 = setTimeout(function () {
+          card.classList.remove('is-animating');
+          card.classList.add('neon-flash');
+        }, ANIMATION_DURATION);
+        var t2 = setTimeout(function () {
+          card.classList.remove('neon-flash');
+        }, NEON_FLASH_DELAY);
+        cardTimeouts.set(card, [t1, t2]);
+      });
+
+      // Options toggle.
+      document.addEventListener('click', function (e) {
+        var trigger = e.target.closest ? e.target.closest('.show-variant__options-ssd') : null;
+        if (!trigger) return;
+
+        var card = trigger.closest('.medus-card');
+        if (!card) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        var details = card.querySelector('.medus-card__options');
+        clearCardTimeouts(card);
+        card.classList.remove('is-animating', 'neon-flash');
+        if (details) details.toggleAttribute('open');
+        card.classList.toggle('active-ssss');
+      });
+
+      // Reflect cart state on heart buttons (works for freshly injected cards too).
+      function applyCartState(root) {
+        var stored;
+        try {
+          stored = sessionStorage.getItem('medus_cart_skus');
+        } catch (e) {
+          return;
+        }
+        if (!stored) return;
+
+        var skus;
+        try {
+          skus = new Set(JSON.parse(stored));
+        } catch (e) {
+          return;
+        }
+
+        var buttons = (root || document).querySelectorAll('.medus-card__heart-button');
+        buttons.forEach(function (btn) {
+          if (btn.disabled || !skus.has(btn.dataset.sku)) return;
+          if (btn.classList.contains('is-in-cart')) return;
+          btn.classList.add('is-in-cart');
+          var tip = btn.querySelector('.medus-card__heart-tooltip');
+          if (tip) tip.textContent = 'Click here to remove this product from your cart';
+          btn.setAttribute('aria-label', 'Click here to remove this product from your cart');
+        });
+      }
+
+      function init() {
+        applyCartState(document);
+
+        // Cards added by infinite scroll are appended to the grid; observe it so
+        // their cart state gets reflected without needing inline scripts to run.
+        var grid = document.querySelector('#product-grid');
+        if (grid && 'MutationObserver' in window) {
+          var observer = new MutationObserver(function (mutations) {
+            for (var i = 0; i < mutations.length; i++) {
+              if (mutations[i].addedNodes && mutations[i].addedNodes.length) {
+                applyCartState(grid);
+                break;
+              }
+            }
+          });
+          observer.observe(grid, { childList: true });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+{%- endif -%}
+
+{%- if card_product -%}
+  {%- assign medus_variant = card_product.selected_or_first_available_variant -%}
+  {% comment %} mhi {% endcomment %}
+  {%- if medus_variant.sku == blank -%}
+    {%- assign medus_variants_with_sku = card_product.variants | where_exp: 'variant', 'variant.sku != blank' -%}
+    {%- if medus_variants_with_sku.size > 0 -%}
+      {%- assign medus_variant = medus_variants_with_sku.first -%}
+    {%- endif -%}
+  {%- endif -%}
+  <article class="medus-card" role="listitem">
+    <div class="medus-card__row">
+      <a class="medus-card__link" href="{{ card_product.url }}">
+        <div class="medus-card__media">
+          {%- if card_product.featured_image != blank -%}
+            {{
+              card_product.featured_image
+              | image_url: width: 70
+              | image_tag:
+                loading: 'lazy',
+                alt: card_product.title,
+                class: 'medus-card__media-image',
+                width: 90,
+                height: 90
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'comming_soon.jpg' | asset_url }}"
+              alt="Placeholder image"
+              loading="lazy"
+              width="90"
+              height="90"
+            >
+          {%- endif -%}
+        </div>
+
+        <div class="medus-card__content">
+          <h3
+            class="{% if filter_type == 'vertical' %}medus-card__title-vertical{% else %}medus-card__title{% endif %}"
+          >
+            {{ card_product.title | escape }}
+          </h3>
+          {%- if card_product.metafields.custom.brand != blank -%}
+            <p class="medus-card__brand">{{ card_product.metafields.custom.brand }}</p>
+          {%- endif -%}
+        </div>
+      </a>
+    </div>
+
+    <details class="medus-card__options">
+      <summary class="medus-card__summary">
+        {%- assign is_b2b = false -%}
+        {%- if customer and customer.b2b? -%}
+          {%- assign is_b2b = true -%}
+        {%- endif -%}
+
+        <button
+          class="medus-card__heart-button"
+          type="button"
+          data-sku="{{ medus_variant.sku }}"
+          data-product-id="{{ card_product.id }}"
+          data-variant-id="{{ medus_variant.id }}"
+          data-product-handle="{{ card_product.handle }}"
+          data-product-title="{{ card_product.title | escape }}"
+          data-product-url="{{ card_product.url }}"
+          data-product-image="{% if card_product.featured_image != blank %}{{ card_product.featured_image | image_url: width: 360 }}{% endif %}"
+          data-product-price="{{ medus_variant.price }}"
+          data-customer-id="{% if customer %}{{ customer.id }}{% endif %}"
+          data-login-url="{{ routes.account_login_url }}"
+          data-is-b2b="{% if is_b2b %}true{% else %}false{% endif %}"
+          {% unless is_b2b %}
+            disabled
+          {% endunless %}
+        >
+          <span class="medus-card__heart-icon" aria-hidden="true">
+            {% render 'icon-leaf' %}
+          </span>
+          <span class="medus-card__heart-tooltip" role="tooltip">
+            {% if is_b2b != true -%}
+              Only B2B customers are authorized to perform this action.
+            {%- endif %}
+          </span>
+        </button>
+        <div class="show-variant__options-ssd" style="display: inline-flex; align-items: center; gap: 4px;">
+          <span class="option-mhi">Options</span>
+          <svg
+            class="medus-card__chev"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 6l4 4 4-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+      </summary>
+
+      <div class="medus-card__options-body">
+        {% if customer and customer.b2b? %}
+          {%- assign variant_table_id = 'card-' | append: card_product.id -%}
+          {% render 'product-variant-table', product: card_product, section_id: variant_table_id, block: block %}
+          {%- comment %}
+            <spark-pdp parent-id="{{ product.id }}" mode-all-variants></spark-pdp>
+            <p>B2B Customer</p>
+          {%- endcomment %}
+
+        {% else %}
+          <ul class="medus-card__options-list">
+            {%- for variant in card_product.variants -%}
+              {%- assign variant_image = variant.image | default: card_product.featured_image -%}
+
+              <li class="medus-card__option-item">
+                <div class="medus-card__option-left">
+                  {%- if variant_image != blank -%}
+                    {{
+                      variant_image
+                      | image_url: width: 120
+                      | image_tag: loading: 'lazy', alt: variant.title, class: 'medus-card__option-image'
+                    }}
+                  {%- else -%}
+                    <img
+                      src="{{ 'comming_soon.jpg' | asset_url }}"
+                      class="medus-card__option-image"
+                      alt="Placeholder image"
+                      loading="lazy"
+                      width="70"
+                      height="70"
+                    >
+                  {%- endif -%}
+                  <span class="medus-card__option-name">{{ variant.title | escape }}</span>
+                </div>
+
+                <div class="medus-card__option-right">
+                  <span class="medus-card__option-divider"></span>
+                  <span class="medus-card__option-lock-wrap">
+                    <span class="medus-card__option-lock" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M7 10V7a5 5 0 0110 0v3" />
+                        <rect
+                          x="5"
+                          y="10"
+                          width="14"
+                          height="10"
+                          rx="2" />
+                      </svg>
+                    </span>
+                    <span class="medus-card__lock-tooltip" role="tooltip">
+                      <div class="b2b-info-box">
+                        <span class="info-icon">
+                          {{ 'icon-info.svg' | inline_asset_content }}
+                        </span>
+                        <h2 class="b2b-customer-info">Only B2B customers can see prices and other details</h2>
+                      </div>
+                    </span>
+                  </span>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {% endif %}
+      </div>
+    </details>
+  </article>
+{%- endif -%}
+<script src="{{ 'wish-list.js' | asset_url }}" defer="defer"></script>
+
+{% comment %}
+  <script src="{{ 'medus-heart-cart.js' | asset_url }}" defer="defer"></script>
+{% endcomment %}

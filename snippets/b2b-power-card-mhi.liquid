@@ -1,0 +1,8 @@
+<article class="b2b-power__card is-{{ block.settings.accent }}" role="listitem" {{ block.shopify_attributes }}>
+  <div class="b2b-power__icon" aria-hidden="true">{{ block.settings.icon_text | escape }}</div>
+  <h3 class="b2b-power__card-title">{{ block.settings.title | escape }}</h3>
+  <p class="b2b-power__card-copy">{{ block.settings.copy | escape }}</p>
+  {%- if block.settings.tag != blank -%}
+    <span class="b2b-power__tag">{{ block.settings.tag | escape }}</span>
+  {%- endif -%}
+</article>

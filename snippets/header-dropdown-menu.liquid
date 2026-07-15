@@ -1,0 +1,131 @@
+{% comment %}
+  Renders a standard dropdown style menu for the header.
+
+  Usage:
+  {% render 'header-dropdown-menu' %}
+{% endcomment %}
+
+<nav class="header__inline-menu">
+  <ul class="list-menu list-menu--inline" role="list">
+    {% assign showB2BNav = false %}
+              
+        {%- if showB2BNav == true -%}
+
+          {%- if customer.metafields.sparklayer.authentication -%}
+            {% assign menu = linklists.b2b-menu | default: linklists[section.settings.menu] %}
+          {%- else -%}
+            {% assign menu = linklists[section.settings.menu] %}
+          {%- endif -%}
+
+        {%- else -%}
+
+          {% assign menu = linklists[section.settings.menu] %}
+
+        {%- endif -%}
+
+      {%- comment %}<locksmith:4cf1>{% endcomment -%}
+        {%- assign locksmith_8401_forloop__size = 0 %}{%- for link in menu.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_8401_forloop__size = locksmith_8401_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_8401_forloop__index = nil -%}
+      {%- comment %}</locksmith:4cf1>{% endcomment -%}
+      {%- for link in menu.links -%}
+      {%- comment %}<locksmith:92cc>{% endcomment -%}
+        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_8401_forloop__index == nil %}{% assign locksmith_8401_forloop__index = 1 %}{% assign locksmith_8401_forloop__index0 = 0 %}{% else %}{% assign locksmith_8401_forloop__index = locksmith_8401_forloop__index | plus: 1 %}{% assign locksmith_8401_forloop__index0 = locksmith_8401_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_8401_forloop__index == 1 %}{% assign locksmith_8401_forloop__first = true %}{% else %}{% assign locksmith_8401_forloop__first = false %}{% endif %}{% if locksmith_8401_forloop__index == locksmith_8401_forloop__size %}{% assign locksmith_8401_forloop__last = true %}{% else %}{% assign locksmith_8401_forloop__last = false %}{% endif %}{% assign locksmith_8401_forloop__rindex = locksmith_8401_forloop__size | minus: locksmith_8401_forloop__index | minus: 1 %}{% assign locksmith_8401_forloop__rindex0 = locksmith_8401_forloop__size | minus: locksmith_8401_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+      {%- comment %}</locksmith:92cc>{% endcomment -%}
+      <li>
+        {%- if link.links != blank -%}
+          <header-menu>
+            <details id="Details-HeaderMenu-{{ locksmith_8401_forloop__index }}">
+              <summary
+                id="HeaderMenu-{{ link.handle }}"
+                class="header__menu-item list-menu__item link focus-inset"
+              >
+                <span
+                  {%- if link.child_active %}
+                    class="header__active-menu-item"
+                  {% endif %}
+                >
+                  {{- link.title | escape -}}
+                </span>
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </summary>
+              <ul
+                id="HeaderMenu-MenuList-{{ locksmith_8401_forloop__index }}"
+                class="header__submenu list-menu list-menu--disclosure color-{{ section.settings.menu_color_scheme }} gradient caption-large motion-reduce global-settings-popup"
+                role="list"
+                tabindex="-1"
+              >
+                {%- for childlink in link.links -%}
+                  {%- comment %}<locksmith:1a08>{% endcomment -%}
+                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: childlink, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                  {%- comment %}</locksmith:1a08>{% endcomment -%}
+                  <li>
+                    {%- if childlink.links == blank -%}
+                      <a
+                        id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+                        href="{{ childlink.url }}"
+                        class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if childlink.current %} list-menu__item--active{% endif %}"
+                        {% if childlink.current %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        {{ childlink.title | escape }}
+                      </a>
+                    {%- else -%}
+                      <details id="Details-HeaderSubMenu-{{ link.handle }}-{{ childlink.handle }}">
+                        <summary
+                          id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+                          class="header__menu-item link link--text list-menu__item focus-inset caption-large"
+                        >
+                          <span>{{ childlink.title | escape }}</span>
+                          {{- 'icon-caret.svg' | inline_asset_content -}}
+                        </summary>
+                        <ul
+                          id="HeaderMenu-SubMenuList-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                          class="header__submenu list-menu motion-reduce"
+                        >
+                          {%- for grandchildlink in childlink.links -%}
+                            {%- comment %}<locksmith:d2da>{% endcomment -%}
+                              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: grandchildlink, subject_parent: childlink, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                            {%- comment %}</locksmith:d2da>{% endcomment -%}
+                            <li>
+                              <a
+                                id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                href="{{ grandchildlink.url }}"
+                                class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if grandchildlink.current %} list-menu__item--active{% endif %}"
+                                {% if grandchildlink.current %}
+                                  aria-current="page"
+                                {% endif %}
+                              >
+                                {{ grandchildlink.title | escape }}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </details>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </details>
+          </header-menu>
+        {%- else -%}
+          <a
+            id="HeaderMenu-{{ link.handle }}"
+            href="{{ link.url }}"
+            class="header__menu-item list-menu__item link link--text focus-inset"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span
+              {%- if link.current %}
+                class="header__active-menu-item"
+              {% endif %}
+            >
+              {{- link.title | escape -}}
+            </span>
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>

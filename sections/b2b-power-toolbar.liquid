@@ -1,0 +1,324 @@
+<section class="b2b-power" id="b2b-power-{{ section.id }}">
+	<div class="page-width">
+		<div class="b2b-power__head">
+			{%- if section.settings.eyebrow != blank -%}
+				<p class="b2b-power__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+			{%- endif -%}
+
+			<h2 class="b2b-power__title">
+				{{ section.settings.heading_prefix | escape }}
+				<span class="b2b-power__title-accent">{{ section.settings.heading_accent | escape }}</span>
+				{{ section.settings.heading_suffix | escape }}
+			</h2>
+
+			{%- if section.settings.description != blank -%}
+				<p class="b2b-power__description">{{ section.settings.description | escape }}</p>
+			{%- endif -%}
+		</div>
+
+		<div class="b2b-power__grid" role="list">
+			{%- assign feature_blocks = section.blocks | where: 'type', 'feature' -%}
+			{%- if feature_blocks.size > 0 -%}
+				{%- for block in feature_blocks -%}
+					{%- comment %}<locksmith:55d2>{% endcomment -%}
+					  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+					{%- comment %}</locksmith:55d2>{% endcomment -%}
+					{% render 'b2b-power-card-mhi', block: block %}
+				{%- endfor -%}
+			{%- else -%}
+				{%- for i in (1..6) -%}
+					<article class="b2b-power__card is-green" role="listitem">
+						<div class="b2b-power__icon" aria-hidden="true">📋</div>
+						<h3 class="b2b-power__card-title">Shopping Lists</h3>
+						<p class="b2b-power__card-copy">Save your go-to products as reorder lists. One click to add your usual order to cart.</p>
+						<span class="b2b-power__tag">SparkLayer</span>
+					</article>
+				{%- endfor -%}
+				
+				
+			{%- endif -%}
+		</div>
+	</div>
+</section>
+
+{%- style -%}
+	.b2b-power {
+		padding: clamp(3.2rem, 6vw, 6.4rem) 0;
+	
+	}
+
+	.b2b-power__head {
+		max-width: 92rem;
+		margin: 0 auto 2.6rem;
+		text-align: center;
+	}
+
+	.b2b-power__eyebrow {
+    font-family: var(--ff-m);
+    font-size: 11px;
+    color: var(--indica-600);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0px;
+	}
+
+	.b2b-power__title {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-900);
+    font-size: 36px;
+    color: var(--text-hero);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+		color: var(--color-text-main);
+    margin-top: 10px;
+	}
+
+	.b2b-power__title-accent {
+		background: linear-gradient(90deg, #0f8f7d 0%, #6b5eea 50%, #e06b3f 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.b2b-power__description {
+    font-size: 15px;
+    margin: 0 auto;
+		color: var(--color-text-muted);
+	}
+
+	.b2b-power__grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.8rem;
+	}
+
+	.b2b-power__card {
+		background: var(--white);
+		border: 1px solid var(--border-md);
+		border-radius: var(--r-lg);
+		padding: 2.2rem;
+		box-shadow: var(--sh-sm);
+		position: relative;
+		overflow: hidden;
+	}
+
+	.b2b-power__card::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 2px;
+		background: var(--green-500);
+		pointer-events: none;
+	}
+
+	.b2b-power__card:nth-child(1)::before {
+		background: var(--green-500);
+	}
+
+	.b2b-power__card:nth-child(2)::before {
+		background: var(--indica-500);
+	}
+
+	.b2b-power__card:nth-child(3)::before {
+		background: var(--fire-500);
+	}
+
+	.b2b-power__card:nth-child(4)::before {
+		background: var(--fire-500);
+	}
+
+	.b2b-power__card:nth-child(5)::before {
+		background: var(--green-500);
+	}
+
+	.b2b-power__card:nth-child(6)::before {
+		background: var(--indica-500);
+	}
+
+	.b2b-power__icon {
+		font-family: var(--ff-m);
+		font-size: 1.8rem;
+		color: var(--stone-500);
+	}
+
+	.b2b-power__card-title {
+
+
+
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-700);
+    font-size: 15px;
+    color: var( --color-text-main);
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    margin-bottom: 6px;
+	}
+
+	.b2b-power__card-copy {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+		color: var(--color-text-muted);
+	}
+
+
+  .b2b-power__card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sh-lg);
+}
+
+	.b2b-power__tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: var(--ff-m);
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: var(--r-full);
+    letter-spacing: .5px;
+   color: var(--green-700);
+    background: var(--green-50);
+	}
+
+	.b2b-power__card.is-indica .b2b-power__tag {
+		background: var(--indica-100);
+		color: var(--indica-600);
+	}
+
+	.b2b-power__card.is-fire .b2b-power__tag {
+		background: var(--fire-50);
+		color: var(--fire-600);
+	}
+
+	@media screen and (max-width: 1199px) {
+		.b2b-power__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media screen and (max-width: 749px) {
+		.b2b-power {
+			padding: 3rem 0;
+		}
+
+		.b2b-power__head {
+			text-align: left;
+			margin-bottom: 1.8rem;
+		}
+
+		.b2b-power__title {
+			font-size: 3.2rem;
+		}
+
+		.b2b-power__description {
+			font-size: 1.6rem;
+		}
+
+		.b2b-power__grid {
+			grid-template-columns: 1fr;
+			gap: 1.2rem;
+		}
+
+		.b2b-power__card {
+			padding: 1.8rem;
+		}
+	}
+{%- endstyle -%}
+
+{% schema %}
+{
+	"name": "B2B Power Toolbar",
+	"tag": "section",
+	"class": "section b2b-power-toolbar",
+	"max_blocks": 6,
+	"settings": [
+		{
+			"type": "text",
+			"id": "eyebrow",
+			"label": "Eyebrow",
+			"default": "Powered by SparkLayer Enterprise"
+		},
+		{
+			"type": "text",
+			"id": "heading_prefix",
+			"label": "Heading (prefix)",
+			"default": "Your"
+		},
+		{
+			"type": "text",
+			"id": "heading_accent",
+			"label": "Heading (accent)",
+			"default": "B2B Ordering"
+		},
+		{
+			"type": "text",
+			"id": "heading_suffix",
+			"label": "Heading (suffix)",
+			"default": "Superpower"
+		},
+		{
+			"type": "textarea",
+			"id": "description",
+			"label": "Description",
+			"default": "Every tool your dispensary needs to order fast, manage inventory, and grow."
+		}
+	],
+	"blocks": [
+		{
+			"type": "feature",
+			"name": "Feature card",
+			"settings": [
+				{
+					"type": "text",
+					"id": "icon_text",
+					"label": "Icon text",
+					"default": "📋"
+				},
+				{
+					"type": "text",
+					"id": "title",
+					"label": "Title",
+					"default": "Shopping Lists"
+				},
+				{
+					"type": "textarea",
+					"id": "copy",
+					"label": "Description",
+					"default": "Save your go-to products as reorder lists. One click to add your usual order to cart."
+				},
+				{
+					"type": "text",
+					"id": "tag",
+					"label": "Tag",
+					"default": "SparkLayer"
+				},
+				{
+					"type": "select",
+					"id": "accent",
+					"label": "Accent",
+					"default": "green",
+					"options": [
+						{ "value": "green", "label": "Green" },
+						{ "value": "indica", "label": "Indica" },
+						{ "value": "fire", "label": "Fire" }
+					]
+				}
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "B2B Power Toolbar",
+			"blocks": [
+				{ "type": "feature", "settings": { "icon_text": "SL", "title": "Shopping Lists", "copy": "Save your go-to products as reorder lists. One click to add your usual order to cart.", "tag": "SparkLayer", "accent": "green" } },
+				{ "type": "feature", "settings": { "icon_text": "TM", "title": "Team Ordering", "copy": "Owner, manager, and budtenders all access wholesale with role-based permissions.", "tag": "Enterprise", "accent": "indica" } },
+				{ "type": "feature", "settings": { "icon_text": "PM", "title": "Flexible Payment", "copy": "Card, Net 30, Net 60, or invoice. Choose what works for your cash flow.", "tag": "SparkLayer", "accent": "fire" } },
+				{ "type": "feature", "settings": { "icon_text": "AN", "title": "Order Analytics", "copy": "Order history, spend trends, and regional bestsellers to stock smarter.", "tag": "Enterprise", "accent": "fire" } },
+				{ "type": "feature", "settings": { "icon_text": "QR", "title": "Quick Reorder", "copy": "One click to repeat any past order. Products at your wholesale pricing.", "tag": "SparkLayer", "accent": "green" } },
+				{ "type": "feature", "settings": { "icon_text": "QT", "title": "Request A Quote", "copy": "Submit bulk quote requests from cart. Your rep sends custom pricing within hours.", "tag": "Enterprise", "accent": "indica" } }
+			]
+		}
+	]
+}
+{% endschema %}

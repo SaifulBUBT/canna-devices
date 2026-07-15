@@ -1,0 +1,14 @@
+<article class="trusted-by__card is-{{ block.settings.accent }}" role="listitem" {{ block.shopify_attributes }}>
+  <p class="trusted-by__stars" aria-label="{{ block.settings.rating_label | escape }}">{{ block.settings.stars | escape }}</p>
+  <p class="trusted-by__quote">"{{ block.settings.quote | escape }}"</p>
+
+  <div class="trusted-by__author-row">
+    <div class="trusted-by__avatar">{{ block.settings.initials | escape }}</div>
+    <div>
+      <p class="trusted-by__author">{{ block.settings.author | escape }}</p>
+      {%- if block.settings.location != blank -%}
+        <p class="trusted-by__location">{{ block.settings.location | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

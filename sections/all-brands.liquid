@@ -1,0 +1,161 @@
+{{ 'section-collection-list.css' | asset_url | stylesheet_tag }}
+<style>
+  .mhe-custom {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  .after-fifty-collections {
+    margin-top: 16px !important;
+  }
+  /* Breadcrumb */
+  .collection-hero-banner__breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.3rem;
+    color: var(--color-text-main);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .collection-hero-banner__breadcrumb a {
+    color: var(--color-text-main);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .collection-hero-banner__breadcrumb a:hover {
+    color: var(--color-text-main);
+    text-decoration: underline;
+  }
+
+  .collection-hero-banner__breadcrumb-sep {
+    color: var(--color-text-main);
+  }
+  .title--primary {
+    margin-top: 5px;
+    margin-bottom: 20px;
+  }
+
+  .title-mhi {
+    font-weight: 600;
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    color: var(--color-text-main);
+    letter-spacing: -0.02em;
+  }
+  @media screen and (max-width: 749px) {
+    .title-mhi {
+      font-size: 1.8rem;
+    }
+    .title--primary {
+      margin-bottom: 10px;
+    }
+  }
+</style>
+
+<div class="main-list-collections page-width mhe-custom">
+  <nav class="collection-hero-banner__breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span>/</span>
+    <span>BRANDS</span>
+  </nav>
+  <h1 class="title-mhi title--primary inline-richtext{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    {{ section.settings.title }}
+  </h1>
+
+  {%- assign featured_collection = section.settings.featured_collection -%}
+  {%- assign featured_chip_collections = section.settings.featured_chip_collections -%}
+
+  {%- if section.settings.show_featured_section -%}
+    {%- if featured_collection != blank -%}
+      {%- assign featured_description = featured_collection.description | strip_html | truncatewords: 16 -%}
+      {% render 'brand-feature-card',
+        featured_collection: featured_collection,
+        featured_chip_collections: featured_chip_collections,
+        featured_description: featured_description
+      %}
+
+    {%- else -%}
+      {% render 'brand-feature-placeholder' %}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- assign selected_collections = section.settings.selected_collections -%}
+  {%- assign selected_collections_fifty = section.settings.selected_collections_after_fifty -%}
+  {%- if selected_collections != blank -%}
+    {% render 'brand-selected-grid', selected_collections: selected_collections %}
+  {%- else -%}
+    {% render 'brand-dummy-grid' %}
+  {%- endif -%}
+
+  <div class="after-fifty-collections">
+    {%- if selected_collections_fifty != blank -%}
+      {% render 'brand-selected-grid', selected_collections: selected_collections_fifty %}
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Brands list page",
+  "class": "section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:sections.main-list-collections.settings.title.label",
+      "default": "All Brands"
+    },
+    {
+      "type": "collection",
+      "id": "featured_collection",
+      "label": "Featured collection under heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_featured_section",
+      "label": "Show featured section",
+      "default": true
+    },
+    {
+      "type": "collection_list",
+      "id": "featured_chip_collections",
+      "label": "Featured chip collections",
+      "info": "Select collections to show as chips under the featured collection card."
+    },
+    {
+      "type": "collection_list",
+      "id": "selected_collections",
+      "label": "Selected collections for brand",
+      "info": "If collections are selected here, only those collections will be shown in this section."
+    },
+    {
+      "type": "collection_list",
+      "id": "selected_collections_after_fifty",
+      "label": "Selected collections for brand after fifty",
+      "info": "If collections are selected here after fifty are shown,those collections will be shown in this section."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 28
+    }
+  ]
+}
+{% endschema %}

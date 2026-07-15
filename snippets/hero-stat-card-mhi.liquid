@@ -1,0 +1,6 @@
+<article class="mhi-stat-card st" {{ block.shopify_attributes }}>
+  <span class="ico">{{ block.settings.icon | default: '🏛️' | escape }}</span>
+  {% comment %} <p class="mhi-stat-card__kicker">{{ block.settings.title | escape }}</p> {% endcomment %}
+  <p class="mhi-stat-card__value">{{ block.settings.feature | escape }}</p>
+  <p class="mhi-stat-card__caption">{{ block.settings.subtitle | escape }}</p>
+</article>

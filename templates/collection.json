@@ -1,0 +1,235 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_product_count": true,
+        "show_collection_description": true
+      }
+    },
+    "collection_carousel_rmNVqP": {
+      "type": "collection-carousel",
+      "blocks": {
+        "collection_XnBAzC": {
+          "type": "collection",
+          "settings": {
+            "collection": "novelties"
+          }
+        },
+        "collection_Nd483L": {
+          "type": "collection",
+          "settings": {
+            "collection": "smokers-travel-kits"
+          }
+        },
+        "collection_UBMXPY": {
+          "type": "collection",
+          "settings": {
+            "collection": "vaporizers"
+          }
+        },
+        "collection_NXQ7WP": {
+          "type": "collection",
+          "settings": {
+            "collection": "waterpipes"
+          }
+        },
+        "collection_MzPtDy": {
+          "type": "collection",
+          "settings": {
+            "collection": "bangers-and-dab-nails"
+          }
+        },
+        "collection_3WbTPF": {
+          "type": "collection",
+          "settings": {
+            "collection": "carb-caps"
+          }
+        },
+        "collection_khXDAU": {
+          "type": "collection",
+          "settings": {
+            "collection": "bong-bowls"
+          }
+        },
+        "collection_eqeidX": {
+          "type": "collection",
+          "settings": {
+            "collection": "dab-tools"
+          }
+        },
+        "collection_kdC6Wr": {
+          "type": "collection",
+          "settings": {
+            "collection": "hand-pipes"
+          }
+        },
+        "collection_w7paJJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "ash-and-reclaim-catchers"
+          }
+        },
+        "collection_CW9wmP": {
+          "type": "collection",
+          "settings": {
+            "collection": "grinders"
+          }
+        },
+        "collection_8LBatc": {
+          "type": "collection",
+          "settings": {
+            "collection": "adapters-and-downstems"
+          }
+        },
+        "collection_g8DkQp": {
+          "type": "collection",
+          "settings": {
+            "collection": "dugouts-and-one-hitters"
+          }
+        },
+        "collection_atPm8U": {
+          "type": "collection",
+          "settings": {
+            "collection": "nectar-collectors"
+          }
+        },
+        "collection_WDE6ED": {
+          "type": "collection",
+          "settings": {
+            "collection": "stash-and-storage"
+          }
+        },
+        "collection_KzCUqB": {
+          "type": "collection",
+          "settings": {
+            "collection": "dab-inserts"
+          }
+        },
+        "collection_cGEqLe": {
+          "type": "collection",
+          "settings": {
+            "collection": "odor-eliminators"
+          }
+        },
+        "collection_nhX4aj": {
+          "type": "collection",
+          "settings": {
+            "collection": "cleaning-supplies"
+          }
+        },
+        "collection_B84Rqm": {
+          "type": "collection",
+          "settings": {
+            "collection": "ashtrays"
+          }
+        },
+        "collection_RfcNBV": {
+          "type": "collection",
+          "settings": {
+            "collection": "dab-stations"
+          }
+        },
+        "collection_MjzqcL": {
+          "type": "collection",
+          "settings": {
+            "collection": "display-stands"
+          }
+        },
+        "collection_A3DYYL": {
+          "type": "collection",
+          "settings": {
+            "collection": "torches-and-lighters"
+          }
+        },
+        "collection_LxFXMU": {
+          "type": "collection",
+          "settings": {
+            "collection": "rolling-supplies"
+          }
+        },
+        "collection_iRRePP": {
+          "type": "collection",
+          "settings": {
+            "collection": "puffco-accessories"
+          }
+        },
+        "collection_4mdQFx": {
+          "type": "collection",
+          "settings": {
+            "collection": "digital-scales"
+          }
+        }
+      },
+      "block_order": [
+        "collection_XnBAzC",
+        "collection_Nd483L",
+        "collection_UBMXPY",
+        "collection_NXQ7WP",
+        "collection_MzPtDy",
+        "collection_3WbTPF",
+        "collection_khXDAU",
+        "collection_eqeidX",
+        "collection_kdC6Wr",
+        "collection_w7paJJ",
+        "collection_CW9wmP",
+        "collection_8LBatc",
+        "collection_g8DkQp",
+        "collection_atPm8U",
+        "collection_WDE6ED",
+        "collection_KzCUqB",
+        "collection_cGEqLe",
+        "collection_nhX4aj",
+        "collection_B84Rqm",
+        "collection_RfcNBV",
+        "collection_MjzqcL",
+        "collection_A3DYYL",
+        "collection_LxFXMU",
+        "collection_iRRePP",
+        "collection_4mdQFx"
+      ],
+      "name": "Collection Pill Carousel",
+      "settings": {
+        "title": "",
+        "color_scheme": "",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 12,
+        "columns_desktop": 2,
+        "columns_mobile": "1",
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "padding_top": 16,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "collection_carousel_rmNVqP",
+    "product-grid"
+  ]
+}

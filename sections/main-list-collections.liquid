@@ -1,0 +1,279 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-collection-list.css' | asset_url | stylesheet_tag }}
+<style>
+     .mhe-custom {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    .na-card__image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+      /* Breadcrumb */
+    .collection-hero-banner__breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.3rem;
+      color: var(--color-text-main) ;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .collection-hero-banner__breadcrumb a {
+      color: var(--color-text-main);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .collection-hero-banner__breadcrumb a:hover {
+      color: var(--color-text-main);
+      text-decoration: underline;
+    }
+
+    .collection-hero-banner__breadcrumb-sep {
+      color: var(--color-text-main);
+    }
+    .title--primary{
+      margin-top:5px ;
+      margin-bottom: 20px;
+    }
+    .title-mhi{
+        font-weight: 600;
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+      color: var(--color-text-main);
+      letter-spacing: -0.02em;
+    }
+    .custom_mhi{
+      gap: 15px;
+      justify-content: center;
+    }
+      @media screen and (max-width: 749px) {
+      .title-mhi {
+        font-size: 1.8rem;
+      }
+      .title--primary {
+      margin-bottom:10px;
+    }
+  }
+</style>
+
+<div class="page-width mhe-custom">
+  <nav class="collection-hero-banner__breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span>/</span>
+    <span>SHOP ALL</span>
+  </nav>
+  <h1 class="title-mhi title--primary inline-richtext{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    {{ section.settings.title }}
+  </h1>
+  {%- liquid
+    case section.settings.sort
+      when 'products_high', 'products_low'
+        assign collections = collections | sort: 'all_products_count'
+      when 'date', 'date_reversed'
+        assign collections = collections | sort: 'published_at'
+    endcase
+
+    if section.settings.sort == 'products_high' or section.settings.sort == 'date_reversed' or section.settings.sort == 'alphabetical_reversed'
+      assign collections = collections | reverse
+    endif
+
+    assign moduloResult = 28 | modulo: section.settings.columns_desktop
+    assign paginate_by = 30
+    if moduloResult == 0
+      assign paginate_by = 12
+    endif
+  -%}
+  {% comment %} {%- paginate collections by paginate_by -%} {% endcomment %}
+
+  {%- assign selected_collections = section.settings.selected_collections -%}
+  {%- if selected_collections != blank -%}
+    {%- paginate selected_collections by paginate_by -%}
+      <ul
+        id="product-grid"
+        class="collection-list grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down custom_mhi"
+        role="list"
+      >
+        {%- for collection in selected_collections -%}
+          {%- comment %}<locksmith:6a2b>{%- endcomment %}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: collection, variable: 'transparent' %}{% endcapture -%}
+          {%- if var == 'true' %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:6a2b>{%- endcomment %}
+          <li class="collection-list__item grid__item">
+            {% render 'card-collection',
+              card_collection: collection,
+              media_aspect_ratio: section.settings.image_ratio,
+              columns: 3
+            %}
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% comment %}
+        {% render 'pagination'
+        , paginate: paginate %}
+      {% endcomment %}
+
+      {%- if paginate.pages > 1 -%}
+        {% render 'infinity-scroll-collection',
+          next_page: paginate.next.url,
+          page_size: paginate.pages,
+          end_text: 'You reached the end...'
+        %}
+      {%- endif -%}
+    {%- endpaginate -%}
+  {% else %}
+    {%- paginate collections by paginate_by -%}
+      <ul
+        class="collection-list grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
+        role="list"
+      >
+        {%- for collection in collections -%}
+          {%- comment %}<locksmith:b912>{%- endcomment %}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: collection, variable: 'transparent' %}{% endcapture -%}
+          {%- if var == 'true' %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:b912>{%- endcomment %}
+          <li class="collection-list__item grid__item">
+            {% render 'card-collection',
+              card_collection: collection,
+              media_aspect_ratio: section.settings.image_ratio,
+              columns: 3
+            %}
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% comment %}
+        {% render 'pagination'
+        , paginate: paginate %}
+      {% endcomment %}
+
+      {%- if paginate.pages > 1 -%}
+        {% render 'infinity-scroll-collection',
+          next_page: paginate.next.url,
+          page_size: paginate.pages,
+          end_text: 'You reached the end...'
+        %}
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "t:sections.main-list-collections.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:sections.main-list-collections.settings.title.label",
+      "default": "t:sections.main-list-collections.settings.title.default"
+    },
+    {
+      "type": "select",
+      "id": "sort",
+      "options": [
+        {
+          "value": "alphabetical",
+          "label": "t:sections.main-list-collections.settings.sort.options__1.label"
+        },
+        {
+          "value": "alphabetical_reversed",
+          "label": "t:sections.main-list-collections.settings.sort.options__2.label"
+        },
+        {
+          "value": "date_reversed",
+          "label": "t:sections.main-list-collections.settings.sort.options__3.label"
+        },
+        {
+          "value": "date",
+          "label": "t:sections.main-list-collections.settings.sort.options__4.label"
+        },
+        {
+          "value": "products_high",
+          "label": "t:sections.main-list-collections.settings.sort.options__5.label"
+        },
+        {
+          "value": "products_low",
+          "label": "t:sections.main-list-collections.settings.sort.options__6.label"
+        }
+      ],
+      "default": "alphabetical",
+      "label": "t:sections.main-list-collections.settings.sort.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.main-list-collections.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.main-list-collections.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.main-list-collections.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.main-list-collections.settings.image_ratio.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.main-list-collections.settings.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.main-list-collections.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.main-list-collections.settings.columns_mobile.options__2.label"
+        }
+      ],
+      "default": "2",
+      "label": "t:sections.main-list-collections.settings.columns_mobile.label"
+    },
+    {
+      "type": "collection_list",
+      "id": "selected_collections",
+      "label": "Selected collections",
+      "info": "If collections are selected here, only those collections will be shown in this section."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 28
+    }
+  ]
+}
+{% endschema %}

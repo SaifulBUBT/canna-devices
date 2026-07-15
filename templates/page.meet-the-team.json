@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "meet-the-team",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

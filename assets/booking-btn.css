@@ -1,0 +1,106 @@
+
+/* CTA Button */
+.booking-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: .8px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6b35, #ff8c42, #ffb347);
+    box-shadow: 0 8px 24px #ff6b3559, 0 0 20px #ff8c4240;
+    transition: all .3s ease;
+    animation: shakeAttention 4s infinite, glowPulse 2s infinite;
+    text-transform: uppercase;
+}
+ 
+/* Shiny Sweep Effect */
+.booking-link::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -150%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.75),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: shine 2.8s infinite;
+}
+
+
+/* Hover Effects */
+.booking-link:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow:
+    0 12px 35px rgba(255, 107, 53, 0.5),
+    0 0 35px rgba(255, 140, 66, 0.6);
+}
+ 
+/* Click Effect */
+.booking-link:active {
+  transform: scale(0.96);
+}
+ 
+/* Glow Animation */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow:
+      0 8px 24px rgba(255, 107, 53, 0.35),
+      0 0 20px rgba(255, 140, 66, 0.25);
+  }
+ 
+  50% {
+    box-shadow:
+      0 10px 30px rgba(255, 107, 53, 0.6),
+      0 0 40px rgba(255, 140, 66, 0.8);
+  }
+}
+ 
+/* Shake Animation */
+@keyframes shakeAttention {
+  0%, 88%, 100% {
+    transform: translateX(0);
+  }
+ 
+  90% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+ 
+  92% {
+    transform: translateX(3px) rotate(2deg);
+  }
+ 
+  94% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+ 
+  96% {
+    transform: translateX(3px) rotate(2deg);
+  }
+ 
+  98% {
+    transform: translateX(0);
+  }
+}
+ 
+/* Shine Sweep */
+@keyframes shine {
+  0% {
+    left: -150%;
+  }
+ 
+  100% {
+    left: 250%;
+  }
+}

@@ -1,0 +1,239 @@
+{%- style -%}
+  .na {
+    padding: clamp(2.4rem, 4vw, 2rem) 0;
+    isolation: isolate;
+  }
+
+  .na__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .na__kicker {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-700);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    color: var(--indica-600);
+  }
+
+  .na__title {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-900);
+    font-size: 32px;
+    color: var(--color-text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .na__view-all {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-700);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--color-brand-primary);
+    text-decoration: none;
+  }
+
+  .na__grid {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .na__grid > .mhi-grid-column {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .na__grid .grid__item {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  @media screen and (max-width: 749px) {
+    .na__head {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    /* .na__grid {
+      gap: 12px;
+    } */
+
+    /* .na__grid > .mhi-grid-column {
+      gap: 12px;
+    } */
+  }
+{%- endstyle -%}
+
+<script src="{{ 'mhi-grid-columns.js' | asset_url }}" defer="defer"></script>
+
+{% assign show_section = true %}
+
+{% if template.name == 'cart' %}
+  {% unless customer and customer.b2b? %}
+    {% assign show_section = false %}
+  {% endunless %}
+{% endif %}
+
+{% if show_section %}
+  <section
+    class="na"
+    id="new-arrival-{{ section.id }}"
+  >
+    <div class="page-width">
+      <div class="na__head">
+        {%- assign featured_collection = section.settings.collection -%}
+        <div>
+          {%- if section.settings.kicker != blank -%}
+            <p class="na__kicker">{{ section.settings.kicker | escape }}</p>
+          {%- endif -%}
+          <h2 class="na__title">{{ section.settings.heading | escape }}</h2>
+        </div>
+
+        {%- if section.settings.view_all_label != blank and featured_collection != blank -%}
+          <a class="na__view-all" href="{{ featured_collection.url }}">
+            {{- section.settings.view_all_label | escape }}
+
+            <span class="icon-wrap">
+              {{- 'icon-arrow.svg' | inline_asset_content -}}
+            </span>
+          </a>
+        {%- endif -%}
+      </div>
+
+      {% render 'product-card-medus', styles_only: true %}
+
+      <div
+        class="na__grid"
+        role="list"
+        id="product-grid"
+        data-mhi-grid="columns"
+        data-columns-desktop="2"
+        data-columns-mobile="1"
+      >
+        {%- if featured_collection != blank -%}
+          {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
+            {%- comment %}<locksmith:4286>{%- endcomment %}
+            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: featured_collection, variable: 'transparent' %}{% endcapture -%}
+            {%- if var == 'true' %}{% else %}{% continue %}{% endif -%}
+            {%- comment %}</locksmith:4286>{%- endcomment %}
+            {%- assign selected_variant = product.selected_or_first_available_variant -%}
+            {%- assign track_inventory = false -%}
+            {%- assign inventory_qty = 0 -%}
+            {%- assign is_sold_out = false -%}
+            {%- assign strain_key = 'default' -%}
+
+            {%- assign product_type_downcase = product.type | downcase -%}
+            {%- if product_type_downcase contains 'indica' -%}
+              {%- assign strain_key = 'indica' -%}
+            {%- elsif product_type_downcase contains 'sativa' -%}
+              {%- assign strain_key = 'sativa' -%}
+            {%- elsif product_type_downcase contains 'hybrid' -%}
+              {%- assign strain_key = 'hybrid' -%}
+            {%- endif -%}
+
+            {%- if selected_variant.inventory_management != blank -%}
+              {%- assign track_inventory = true -%}
+              {%- assign inventory_qty = selected_variant.inventory_quantity | default: 0 -%}
+            {%- endif -%}
+
+            {%- if selected_variant.available == false -%}
+              {%- assign is_sold_out = true -%}
+            {%- elsif track_inventory and inventory_qty <= 0 -%}
+              {%- assign is_sold_out = true -%}
+            {%- endif -%}
+
+            <div class="grid__item">
+              {% render 'product-card-medus',
+                product: product,
+                selected_variant: selected_variant,
+                strain_key: strain_key,
+                track_inventory: track_inventory,
+                inventory_qty: inventory_qty,
+                is_sold_out: is_sold_out
+              %}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign placeholder_limit = section.settings.products_to_show | default: 4 | plus: 0 -%}
+          {%- for i in (1..placeholder_limit) -%}
+            <div class="grid__item">
+              {% render 'product-list-placeholder-mhi' %}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "New arrivals",
+  "tag": "section",
+  "class": "section new-arrival",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Just dropped"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View all"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "select",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "default": "4",
+      "options": [
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New arrivals"
+    }
+  ]
+}
+{% endschema %}

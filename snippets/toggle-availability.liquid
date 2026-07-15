@@ -1,0 +1,61 @@
+<div class="toggle-btn-title">
+  <label class="switch">
+    <input
+      type="checkbox"
+      name="filter.v.availability"
+      value="1"
+      class="availability-toggle-input"
+    >
+    <span class="slider-mhi round"></span>
+  </label>
+  <p>In Stock</p>
+</div>
+
+<script>
+  (function () {
+    if (window._mhiAvailabilityToggleInit) return;
+    window._mhiAvailabilityToggleInit = true;
+
+    function isActive() {
+      return new URLSearchParams(window.location.search).get('filter.v.availability') === '1';
+    }
+
+    function showGridSpinner() {
+      var grid = document.getElementById('ProductGridContainer');
+      if (grid) grid.classList.add('mhi-loading');
+    }
+
+    function hideGridSpinner() {
+      var grid = document.getElementById('ProductGridContainer');
+      if (grid) grid.classList.remove('mhi-loading');
+    }
+
+    function syncToggles() {
+      var active = isActive();
+      document.querySelectorAll('.availability-toggle-input').forEach(function (el) {
+        el.checked = active;
+      });
+      hideGridSpinner();
+    }
+
+    function setup() {
+      syncToggles();
+      window.addEventListener('popstate', syncToggles);
+      var grid = document.getElementById('ProductGridContainer');
+      if (grid) {
+        new MutationObserver(syncToggles).observe(grid, { childList: true });
+      }
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.classList.contains('availability-toggle-input')) {
+          showGridSpinner();
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setup);
+    } else {
+      setup();
+    }
+  })();
+</script>

@@ -1,0 +1,352 @@
+{% comment %}
+  <!-- Designed by OnHOW YouTube Channel - Updated Infinite Scroll -->
+{% endcomment %}
+
+<infinite-scroll
+  data-next="{{ next_page }}"
+  data-page-size="{{ page_size }}"
+  data-end-text="{{ end_text }}"
+>
+  {% if page_size > 1 %}
+    <div class="onhow-loading-container">
+      <span id="onhow-loading-1" class="onhow-loading-dot">&nbsp</span>
+      <span id="onhow-loading-2" class="onhow-loading-dot">&nbsp</span>
+      <span id="onhow-loading-3" class="onhow-loading-dot">&nbsp</span>
+      <span id="onhow-loading-4" class="onhow-loading-dot">&nbsp</span>
+      <span id="onhow-loading-5" class="onhow-loading-dot">&nbsp</span>
+      <span id="onhow-loading-6" class="onhow-loading-dot">&nbsp</span>
+      <span id="onhow-loading-7" class="onhow-loading-dot">&nbsp</span>
+      <span id="onhow-loading-8" class="onhow-loading-dot">&nbsp</span>
+    </div>
+  {% endif %}
+</infinite-scroll>
+
+<style>
+  infinite-scroll {
+    position: relative;
+    width: 100%;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s ease;
+    margin: 2rem 0;
+  }
+
+  .onhow-loading-container {
+    position: relative;
+    width: 234px;
+    height: 28px;
+    margin: auto;
+  }
+
+  .onhow-loading-dot {
+    position: absolute;
+    top: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    animation: onhow-loading-wave 1.5s infinite ease-in-out;
+    transform: scale(0.3);
+  }
+
+  .onhow-end-section {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    font-family: var(--font-body-family);
+  }
+
+  .onhow-end-text {
+    font-size: 2.25rem;
+    font-weight: 500;
+    color: rgb(var(--color-foreground));
+    margin-bottom: 2rem;
+    opacity: 0.8;
+  }
+
+  .onhow-scroll-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 0.875rem 1.75rem;
+    border-radius: 50px;
+    font-family: var(--font-body-family);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: onhow-button-appear 0.6s ease-out 0.3s forwards;
+  }
+
+  .onhow-scroll-to-top::before {
+    content: '↑';
+    font-size: 1.1em;
+    font-weight: bold;
+  }
+
+  .onhow-scroll-to-top:hover {
+    transform: translateY(-3px);
+  }
+
+  .onhow-scroll-to-top.onhow-hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+  }
+
+  #onhow-loading-1 {
+    left: 0;
+    animation-delay: 0.6s;
+  }
+
+  #onhow-loading-2 {
+    left: 29px;
+    animation-delay: 0.75s;
+  }
+
+  #onhow-loading-3 {
+    left: 58px;
+    animation-delay: 0.9s;
+  }
+
+  #onhow-loading-4 {
+    left: 88px;
+    animation-delay: 1.05s;
+  }
+
+  #onhow-loading-5 {
+    left: 117px;
+    animation-delay: 1.2s;
+  }
+
+  #onhow-loading-6 {
+    left: 146px;
+    animation-delay: 1.35s;
+  }
+
+  #onhow-loading-7 {
+    left: 175px;
+    animation-delay: 1.5s;
+  }
+
+  #onhow-loading-8 {
+    left: 205px;
+    animation-delay: 1.64s;
+  }
+
+  [class^='pagination'],
+  [class^='Pagination'],
+  .pagination {
+    display: none !important;
+  }
+
+  @keyframes onhow-loading-wave {
+    0% {
+      transform: scale(1);
+    }
+
+    100% {
+      transform: scale(0.3);
+    }
+  }
+
+  @keyframes onhow-button-appear {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 750px) {
+    .onhow-scroll-to-top {
+      padding: 0.75rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .onhow-end-text {
+      font-size: 1.125rem;
+    }
+
+    .onhow-loading-container {
+      width: 200px;
+      transform: scale(0.9);
+    }
+  }
+</style>
+
+<script>
+  class InfiniteScroll extends HTMLElement {
+    constructor() {
+      super();
+
+      this.page = 1;
+      this.loading = false;
+      this.scrollToTopBtn = null;
+
+      this.initGrid();
+      this.initObserver();
+      this.setupGlobalScrollListener();
+    }
+
+    initGrid() {
+      const gridOptions = ['.ProductListWrapper', '#main-collection-product-grid', '#product-grid', '.product-list'];
+
+      for (let gridName of gridOptions) {
+        const grid = document.querySelector(gridName);
+
+        if (grid) {
+          this.gridName = gridName;
+          this.gridContainer = grid;
+          break;
+        }
+      }
+    }
+
+    initObserver() {
+      const observer = new IntersectionObserver(this.revealItem.bind(this), {
+        root: null,
+        threshold: 0.1,
+      });
+
+      observer.observe(this);
+    }
+
+    revealItem(entries, observer) {
+      const [entry] = entries;
+
+      if (!entry.isIntersecting) return;
+
+      if (this.loading) return;
+
+      if (!this.dataset.next) {
+        observer.unobserve(this);
+        return;
+      }
+
+      this.loading = true;
+
+      this.fetchNextPage().finally(() => {
+        this.loading = false;
+      });
+    }
+
+    async fetchNextPage() {
+      try {
+        const nextUrl = this.dataset.next;
+
+        if (!nextUrl) return;
+
+        const response = await fetch(nextUrl, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'text/html',
+          },
+        });
+
+        const html = await response.text();
+
+        const parser = new DOMParser().parseFromString(html, 'text/html');
+
+        const newGrid = parser.querySelector(this.gridName);
+
+        if (!newGrid) return;
+
+        const newItems = newGrid.querySelectorAll('.collection-list__item');
+
+        newItems.forEach((item) => {
+          this.gridContainer.appendChild(item);
+        });
+
+        // UPDATE NEXT PAGE URL
+        const newInfiniteScroll = parser.querySelector('infinite-scroll');
+
+        if (newInfiniteScroll) {
+          this.dataset.next = newInfiniteScroll.dataset.next || '';
+        } else {
+          this.dataset.next = '';
+        }
+
+        // END OF PAGES
+        if (!this.dataset.next) {
+          this.showEndSection();
+        }
+      } catch (error) {
+        console.error('Infinite scroll error:', error);
+      }
+    }
+
+    showEndSection() {
+      this.innerHTML = `
+        <div class="onhow-end-section">
+        <div class="onhow-end-section">
+          <button class="onhow-scroll-to-top onhow-hidden">
+            Scroll To Top
+          </button>
+        </div>
+      `;
+
+      this.setupScrollToTop();
+    }
+
+    setupScrollToTop() {
+      this.scrollToTopBtn = this.querySelector('.onhow-scroll-to-top');
+
+      if (!this.scrollToTopBtn) return;
+
+      this.scrollToTopBtn.addEventListener('click', this.scrollToTopAction.bind(this));
+
+      setTimeout(() => {
+        this.handleScrollVisibility();
+      }, 100);
+    }
+
+    setupGlobalScrollListener() {
+      let scrollTimeout;
+
+      window.addEventListener('scroll', () => {
+        clearTimeout(scrollTimeout);
+
+        scrollTimeout = setTimeout(() => {
+          this.handleScrollVisibility();
+        }, 10);
+      });
+    }
+
+    handleScrollVisibility() {
+      if (!this.scrollToTopBtn) return;
+
+      const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+
+      if (scrollPosition > 300) {
+        this.scrollToTopBtn.classList.remove('onhow-hidden');
+      } else {
+        this.scrollToTopBtn.classList.add('onhow-hidden');
+      }
+    }
+
+    scrollToTopAction() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    }
+  }
+
+  if (!customElements.get('infinite-scroll')) {
+    customElements.define('infinite-scroll', InfiniteScroll);
+  }
+</script>

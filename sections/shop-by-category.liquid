@@ -1,0 +1,560 @@
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .sbc {
+    padding: clamp(2.4rem, 4vw, 2rem) 0;
+  }
+
+  .sbc__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .sbc__kicker {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-700);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    color: var(--green-600, #059669);
+  }
+
+  .sbc__title {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-900);
+    font-size: 32px;
+    color: var(--color-text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .sbc__view-all {
+    font-family: var(--ff-d);
+    font-weight: var(--fw-display-700);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--green-600, #059669);
+    text-decoration: none;
+  }
+
+  /* ── carousel track ── */
+  .sbc__track-wrap {
+    position: relative;
+  }
+
+  .sbc__grid {
+    display: flex;
+    gap: 15px;
+    overflow: hidden;
+  }
+
+  .sbc-tile {
+    flex-shrink: 0;
+    width: 220px;
+    background: #fff;
+    border: 1px solid #e7e5e4;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .sbc-tile::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--indica-500, #6366f1);
+    opacity: 0;
+    transition: 0.3s;
+  }
+
+  .sbc-tile:hover {
+    transform: scale(1.03);
+    border-color: var(--green-300, #86efac);
+  }
+
+  .sbc-tile:nth-child(4n + 1)::before {
+    background: var(--green-500, #22c55e);
+  }
+  .sbc-tile:nth-child(4n + 2)::before {
+    background: var(--fire-500, #f97316);
+  }
+  .sbc-tile:nth-child(4n + 3)::before {
+    background: var(--indica-500, #6366f1);
+  }
+  .sbc-tile:nth-child(4n + 4)::before {
+    background: var(--sativa-500, #84cc16);
+  }
+  .sbc-tile:nth-child(1)::before {
+    background: var(--indica-500, #6366f1);
+  }
+  .sbc-tile:nth-child(2)::before {
+    background: var(--sativa-500, #84cc16);
+  }
+  .sbc-tile:nth-child(3)::before {
+    background: var(--green-500, #22c55e);
+  }
+  .sbc-tile:nth-child(4)::before {
+    background: var(--indica-400, #818cf8);
+  }
+  .sbc-tile:nth-child(5)::before {
+    background: var(--sativa-400, #a3e635);
+  }
+  .sbc-tile:nth-child(6)::before {
+    background: var(--fire-500, #f97316);
+  }
+
+  .sbc-tile:hover::before {
+    opacity: 1;
+  }
+
+  .sbc-tile__link {
+    text-decoration: none;
+    color: inherit;
+    min-height: 158px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+
+  .sbc-tile__icon-wrap {
+    display: grid;
+    place-items: center;
+    transition: transform 0.28s ease;
+    position: relative;
+  }
+
+  .sbc-tile:hover .sbc-tile__icon-wrap {
+    transform: scale(1);
+  }
+
+  .sbc-tile__icon-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .sbc-tile__emoji {
+    font-size: 3.1rem;
+    line-height: 1;
+  }
+
+  .sbc-tile__name {
+    margin: 0;
+    font-family: var(--ff-d);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.2;
+    position: absolute;
+    bottom: 35px;
+    left: 5px;
+    width: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: start;
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-pill);
+    padding: 0.7rem 1rem;
+    background: #ffffffe6;
+    color: var(--color-text-main);
+    box-shadow: var(--sh-xs);
+  }
+  .sbc-tile__name-placeholder {
+    margin: 0;
+    font-family: var(--ff-d);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.2;
+    position: absolute;
+    bottom: 35px;
+    left: 10px;
+    width: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: start;
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-pill);
+    padding: 0.7rem 1rem;
+    background: #ffffffe6;
+    color: var(--color-text-main);
+    box-shadow: var(--sh-xs);
+  }
+
+  .sbc-tile__count {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--color-bg-card);
+    bottom: 10px;
+    left: 5px;
+    position: absolute;
+  }
+  .sbc-tile__count-placeholder {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--color-bg-card);
+    bottom: 10px;
+    left: 10px;
+    position: absolute;
+  }
+
+  .mhi-custom {
+    max-width: 150px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    margin-right: 5px;
+  }
+
+  /* ── arrow buttons ── */
+  .sbc__btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: #059669;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .sbc__btn:hover:not([disabled]) {
+    opacity: 0.9;
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .sbc__btn[disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .sbc__btn .icon {
+    height: 0.8rem;
+    width: auto;
+    color: #fff;
+  }
+
+  .sbc__btn--prev {
+    left: -18px;
+  }
+
+  .sbc__btn--prev .icon {
+    transform: rotate(90deg);
+  }
+
+  .sbc__btn--next {
+    right: -18px;
+  }
+
+  .sbc__btn--next .icon {
+    transform: rotate(-90deg);
+  }
+
+  /* ── responsive ── */
+  @media screen and (max-width: 1199px) {
+    .sbc-tile {
+      width: 200px;
+    }
+    .mhi-custom {
+      max-width: 130px !important;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .sbc__head {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-bottom: 1.6rem;
+    }
+
+    .sbc__view-all {
+      font-size: 1.4rem;
+    }
+
+    .sbc__grid {
+      gap: 10px;
+    }
+
+    .sbc-tile {
+      width: clamp(160px, 45vw, 190px);
+    }
+
+    .sbc-tile__link {
+      min-height: 132px;
+    }
+
+    .sbc-tile__name {
+      font-size: 1.5rem;
+    }
+    .sbc-tile__name-placeholder {
+      font-size: 1.5rem;
+    }
+
+    .sbc__btn {
+      width: 32px;
+      height: 32px;
+    }
+
+    .sbc__btn--prev {
+      left: -12px;
+    }
+
+    .sbc__btn--next {
+      right: -12px;
+    }
+    .mhi-custom {
+      max-width: 120px !important;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .sbc-tile__name {
+      width: 120px;
+      left: 10px;
+      bottom: 30px;
+    }
+    .sbc-tile__name-placeholder {
+      width: 120px;
+      left: 10px;
+      bottom: 32px;
+    }
+    .sbc-tile__count {
+      left: 10px;
+      bottom: 7px;
+    }
+    .sbc-tile__count-placeholder {
+      left: 10px;
+      bottom: 9px;
+    }
+  }
+
+  @media screen and (max-width: 360px) {
+    .sbc-tile__name {
+      width: 100px;
+      left: 10px;
+      bottom: 25px;
+    }
+    .sbc-tile__name-placeholder {
+      width: 100px;
+      left: 10px;
+      bottom: 28px;
+    }
+    .sbc-tile__count {
+      left: 10px;
+      bottom: 5px;
+    }
+    .sbc-tile__count-placeholder {
+      left: 10px;
+      bottom: 7px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="sbc" id="shop-by-category-{{ section.id }}">
+  <div class="page-width">
+    <div class="sbc__head">
+      <div>
+        {%- if section.settings.kicker != blank -%}
+          <p class="sbc__kicker">{{ section.settings.kicker | escape }}</p>
+        {%- endif -%}
+        <h2 class="sbc__title">{{ section.settings.heading | escape }}</h2>
+      </div>
+      {%- if section.settings.view_all_label != blank and section.settings.view_all_link != blank -%}
+        <a class="sbc__view-all" href="{{ section.settings.view_all_link }}">
+          {{- section.settings.view_all_label | escape -}}
+          <span class="icon-wrap">
+            {{- 'icon-arrow.svg' | inline_asset_content -}}
+          </span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="sbc__track-wrap">
+      <slider-component>
+        <div
+          id="Slider-{{ section.id }}"
+          class="sbc__grid slider slider--everywhere"
+          role="list"
+        >
+          {%- assign has_category_items = false -%}
+
+          {%- for block in section.blocks -%}
+            {%- comment %}<locksmith:c9d0>{%- endcomment %}
+            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture -%}
+            {%- if var == 'true' %}{% else %}{% continue %}{% endif -%}
+            {%- comment %}</locksmith:c9d0>{%- endcomment %}
+            {%- assign collection = block.settings.collection -%}
+            {%- assign tile_title = block.settings.title_override -%}
+            {%- if tile_title == blank and collection != blank -%}
+              {%- assign tile_title = collection.title -%}
+            {%- endif -%}
+            {%- if tile_title == blank -%}
+              {%- assign tile_title = 'Category' -%}
+            {%- endif -%}
+
+            {%- assign count_text = '0 products' -%}
+            {%- if collection != blank -%}
+              {%- assign count_text = collection.products_count | append: '+' | append: ' products' -%}
+            {%- endif -%}
+
+            {%- assign tile_link = blank -%}
+            {%- if collection != blank -%}
+              {%- assign tile_link = collection.url -%}
+            {%- endif -%}
+            {%- assign has_category_items = true -%}
+            {%- assign slide_id = 'Slide-' | append: section.id | append: '-' | append: forloop.index -%}
+
+            {% render 'shop-by-category-tile-mhi',
+              block: block,
+              collection: collection,
+              tile_title: tile_title,
+              count_text: count_text,
+              tile_link: tile_link,
+              slide_id: slide_id
+            %}
+          {%- endfor -%}
+
+          {%- if has_category_items == false -%}
+            {%- for i in (1..20) -%}
+              {%- assign slide_id = 'Slide-' | append: section.id | append: '-' | append: forloop.index -%}
+              <article id="{{ slide_id }}" class="sbc-tile" role="listitem">
+                <div class="sbc-tile__link">
+                  <div class="sbc-tile__icon-wrap" aria-hidden="true">
+                    <img
+                      src="{{ 'comming_soon.jpg' | asset_url }}"
+                      class="sbc-tile__icon-image"
+                      alt="Placeholder image"
+                      height="auto"
+                      width="auto"
+                      loading="lazy"
+                    >
+
+                    <h3 class="sbc-tile__name-placeholder">
+                      <span class="mhi-custom">Category</span>
+
+                      <span class="icon-wrap">
+                        {{- 'icon-arrow.svg' | inline_asset_content -}}
+                      </span>
+                    </h3>
+
+                    <p class="sbc-tile__count-placeholder">0 product</p>
+                  </div>
+                </div>
+              </article>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+
+        <button
+          type="button"
+          class="sbc__btn sbc__btn--prev slider-button slider-button--prev"
+          name="previous"
+          aria-label="Previous category"
+          aria-controls="Slider-{{ section.id }}"
+        >
+          <span class="icon-wrap">
+            {{- 'icon-caret.svg' | inline_asset_content -}}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="sbc__btn sbc__btn--next slider-button slider-button--next"
+          name="next"
+          aria-label="Next category"
+          aria-controls="Slider-{{ section.id }}"
+        >
+          <span class="icon-wrap">
+            {{- 'icon-caret.svg' | inline_asset_content -}}
+          </span>
+        </button>
+      </slider-component>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by category",
+  "tag": "section",
+  "class": "section shop-by-category",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Explore"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View All"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Fallback icon image"
+        },
+        {
+          "type": "text",
+          "id": "title_override",
+          "label": "Title override"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

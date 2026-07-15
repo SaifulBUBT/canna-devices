@@ -1,0 +1,302 @@
+{{ 'component-show-more.css' | asset_url | stylesheet_tag }}
+{{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
+{{ 'component-swatch.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .in-stock-with-sort-main-section{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+  }
+  .section-{{ section.id }}-padding .mhi-collection-chip {
+     display: inline-flex;
+     align-items: center;
+     gap: 0.55rem;
+     padding: 0.7rem 1.2rem;
+     border-radius: 999px;
+     border: 1px solid var(--border-md);
+     background: #fff;
+     color: var(--color-text-main);
+     text-decoration: none;
+     font-family: var(--ff-m);
+     font-weight: var(--fw-display-700);
+     font-size: 1.1rem;
+     line-height: 1;
+     white-space: nowrap;
+     transition: all 0.2s ease;
+   }
+
+   .section-{{ section.id }}-padding .mhi-collection-chip:hover {
+     transform: translateY(-1px);
+     box-shadow: var(--sh-xs);
+     border: 1px solid var(--green-400);
+     color: var(--green-700);
+   }
+
+   .section-{{ section.id }}-padding .mhi-collection-chip.is-active {
+     background: var(--green-600);
+     border-color: var(--green-600);
+     color: #fff;
+   }
+
+   .section-{{ section.id }}-padding .mhi-collection-chip__count {
+     opacity:0.5 !important;
+     font-size: 1.2rem;
+     font-weight: 700;
+   }
+
+   .section-{{ section.id }}-padding .mhi-collection-chip.is-active .mhi-collection-chip__count {
+     color: rgba(255, 255, 255, 0.86);
+   }
+   .custom-facets-wrapper{
+     gap: 1rem;
+   }
+   .custom-title{
+     font-size: 12px;
+     font-weight: var(--fw-display-700);
+     color: var(--color-text-dim);
+     text-transform: uppercase;
+     letter-spacing: 1px;
+     font-family: var(--ff-m);
+   }
+
+  .section-{{ section.id }}-padding .mhi-stock-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--color-text-main);
+    text-decoration: none;
+    font-family: var(--ff-m);
+    font-size: 1.3rem;
+    white-space: nowrap;
+    margin-left: auto;
+  }
+
+  .section-{{ section.id }}-padding .mhi-stock-toggle--sort {
+    margin-left: 0;
+    align-self: center;
+  }
+
+  .section-{{ section.id }}-padding .mhi-stock-toggle__switch {
+    width: 3.4rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: #d1d5db;
+    position: relative;
+    transition: background 0.2s ease;
+  }
+
+  .section-{{ section.id }}-padding .mhi-stock-toggle__switch::after {
+    content: '';
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: #fff;
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    transition: transform 0.2s ease;
+    box-shadow: 0 0.2rem 0.4rem rgba(17, 24, 39, 0.2);
+  }
+
+  .section-{{ section.id }}-padding .mhi-stock-toggle.is-active .mhi-stock-toggle__switch {
+    background: #10b981;
+  }
+
+  .section-{{ section.id }}-padding .mhi-stock-toggle.is-active .mhi-stock-toggle__switch::after {
+    transform: translateX(1.4rem);
+  }
+
+  .section-{{ section.id }}-padding .facets__form {
+    align-items: center;
+    row-gap: 1rem;
+  }
+
+  .section-{{ section.id }}-padding .facets__form .facet-filters.sorting.caption {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.2rem;
+    background: var(--white);
+    border: 1px solid var(--border-md);
+    padding: 6px 10px;
+    border-radius: var(--r-sm);
+    font-family: var(--ff-d);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .section-{{ section.id }}-padding .facets__wrapper {
+    align-items: center;
+    align-self: center;
+  }
+
+  .section-{{ section.id }}-padding .facets__heading {
+    margin: 0 1.2rem 0 0;
+  }
+
+  .section-{{ section.id }}-padding .facets__disclosure {
+    margin-right: 1.8rem;
+  }
+
+  .section-{{ section.id }}-padding .facets__summary {
+    margin-bottom: 0;
+  }
+
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding .mhi-stock-toggle {
+      margin-left: 0;
+    }
+
+    .section-{{ section.id }}-padding .facets__form .facet-filters.sorting.caption {
+      justify-content: flex-start;
+      width: fit-content;
+    }
+
+    .section-{{ section.id }}-padding .facets__form {
+      grid-template-columns: 1fr;
+    }
+
+    .section-{{ section.id }}-padding .facets__wrapper,
+    .section-{{ section.id }}-padding .mhi-stock-toggle--sort,
+    .section-{{ section.id }}-padding .facets__form .facet-filters.sorting.caption {
+      grid-column: 1;
+    }
+
+    .section-{{ section.id }}-padding .facets__wrapper {
+      margin-bottom: 0.4rem;
+    }
+  }
+
+
+
+   @media screen and (max-width: 450px) {
+  
+    .in-stock-with-sort-main-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: start;
+   }
+   .mhi-stock-toggle--sort {
+  
+    align-self: start !important; 
+}
+}
+</style>
+
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign stock_toggle_value = blank
+
+  if show_stock_toggle
+    for filter in results.filters
+      if filter.param_name contains 'availability' and filter.type == 'list'
+        for value in filter.values
+          if value.value == '1'
+            assign stock_toggle_value = value
+            break
+          endif
+        endfor
+      endif
+
+      if stock_toggle_value != blank
+        break
+      endif
+    endfor
+  endif
+-%}
+
+<div class="facets-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+  <facet-filters-form class="facets">
+    <form
+      id="FacetFiltersForm"
+      class="facets__form"
+    >
+      {%- if results.terms -%}
+        <input type="hidden" name="q" value="{{ results.terms | escape }}">
+        <input name="options[prefix]" type="hidden" value="last">
+      {%- endif -%}
+
+      {% comment %} create my own filter mhi {% endcomment %}
+      {% if enable_filtering %}
+        <div
+          id="FacetsWrapperDesktop"
+          class="facets__wrapper custom-facets-wrapper"
+        >
+          <h2 class="facets__heading caption-large text-body mhi-title custom-title" id="verticalTitle" tabindex="-1">
+            {{ 'products.facets.filter_by_label' | t }}
+          </h2>
+          {%- if selected_collections != blank -%}
+            {%- for col in selected_collections -%}
+              {%- comment %}<locksmith:6c95>{% endcomment -%}
+                {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: col, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+              {%- comment %}</locksmith:6c95>{% endcomment -%}
+              <a
+                href="{{ col.url }}"
+                class="mhi-collection-chip{% if col.handle == results.handle %} is-active{% endif %}"
+              >
+                <span>{{ col.title | escape }}</span>
+                <span class="mhi-collection-chip__count">{{ col.products_count }}</span>
+              </a>
+            {%- endfor -%}
+          {%- else -%}
+            <a href="{{ results.url }}" class="mhi-collection-chip is-active">
+              <span>{{ results.title | escape }}</span>
+              <span class="mhi-collection-chip__count">{{ results.products_count }}</span>
+            </a>
+          {%- endif -%}
+          <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
+        </div>
+      {% endif %}
+      <div class="in-stock-with-sort-main-section">
+        {%- if show_stock_toggle and stock_toggle_value != blank -%}
+          <a
+            href="{% if stock_toggle_value.active %}{{ stock_toggle_value.url_to_remove }}{% else %}{{ stock_toggle_value.url_to_add }}{% endif %}"
+            class="mhi-stock-toggle mhi-stock-toggle--sort{% if stock_toggle_value.active %} is-active{% endif %}"
+          >
+            <span class="mhi-stock-toggle__switch" aria-hidden="true"></span>
+            <span>{{ stock_toggle_value.label | escape }}</span>
+          </a>
+        {%- endif -%}
+
+        {%- if enable_sorting -%}
+          <div class="facet-filters sorting caption">
+            <div class="facet-filters__field">
+              <h2 class="facet-filters__label caption-large text-body">
+                <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
+              </h2>
+              <div class="select">
+                {%- assign sort_by = results.sort_by | default: results.default_sort_by -%}
+                <select
+                  name="sort_by"
+                  class="facet-filters__sort select__select caption-large"
+                  id="SortBy"
+                  aria-describedby="a11y-refresh-page-message"
+                >
+                  {%- for option in results.sort_options -%}
+                    <option
+                      value="{{ option.value | escape }}"
+
+                      {% if option.value == sort_by %}
+                        selected="selected"
+                      {% endif %}
+                    >
+                      {{ option.name | escape }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                <span class="svg-wrapper">
+                  {{- 'icon-caret.svg' | inline_asset_content -}}
+                </span>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </form>
+  </facet-filters-form>
+</div>

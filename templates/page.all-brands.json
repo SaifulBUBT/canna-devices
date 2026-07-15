@@ -1,0 +1,101 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "all-brands",
+      "settings": {
+        "title": "All Brands",
+        "featured_collection": "canna-devices",
+        "show_featured_section": false,
+        "featured_chip_collections": [
+          "bic",
+          "honeybee-herb",
+          "raw",
+          "ryot",
+          "blazy-susan",
+          "pulsar",
+          "fujima",
+          "clipper",
+          "vibes"
+        ],
+        "selected_collections": [
+          "basix",
+          "blazy-susan",
+          "juicy-jays",
+          "honeybee-herb",
+          "kasher",
+          "king-palm",
+          "kushrx",
+          "maven",
+          "ooze",
+          "ocb",
+          "ozium",
+          "phoenix-star",
+          "pulsar",
+          "raw",
+          "randys",
+          "ronson",
+          "ryot",
+          "toker-poker",
+          "smoke-odor",
+          "top",
+          "vibes",
+          "wacky-bowlz",
+          "zico",
+          "zig-zag",
+          "job",
+          "fujima",
+          "formula-420",
+          "eyce",
+          "eagle",
+          "doob-tubes",
+          "djeep",
+          "diplite",
+          "bob-marley",
+          "bic",
+          "blunt-black",
+          "aleda",
+          "cheech-chong",
+          "clipper",
+          "ez-wider",
+          "grateful-dead",
+          "high-hemp",
+          "smoke-buddy",
+          "canna-devices",
+          "elements",
+          "astral-project",
+          "boveda",
+          "fuzion",
+          "bio",
+          "infyniti-scales",
+          "sharpstone"
+        ],
+        "selected_collections_after_fifty": [
+          "truweigh",
+          "powermatic",
+          "premier",
+          "cig-mach",
+          "weighmax",
+          "hittn",
+          "xuper",
+          "rozy",
+          "lit",
+          "higher-standard"
+        ],
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,37 @@
+<section
+  class="main-list-collections__feature"
+  aria-label="{{ featured_collection.title }}"
+>
+  <div class="main-list-collections__feature-icon-wrap">
+    <span class="main-list-collections__feature-icon" aria-hidden="true">+</span>
+  </div>
+  <div class="main-list-collections__feature-content">
+    <h2 class="main-list-collections__feature-title">{{ featured_collection.title }}</h2>
+    <p class="main-list-collections__feature-copy">
+      {%- if featured_description != blank -%}
+        {{ featured_description }}
+      {%- else -%}
+        Discover premium products in this curated collection.
+      {%- endif -%}
+      {{ featured_collection.products_count }} products
+    </p>
+    {%- if featured_chip_collections != blank -%}
+      <ul class="main-list-collections__feature-chips" role="list">
+        {%- for chip_collection in featured_chip_collections -%}
+          {%- comment %}<locksmith:4740>{% endcomment -%}
+            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: chip_collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:4740>{% endcomment -%}
+          <li>
+            <a href="{{ chip_collection.url }}" class="main-list-collections__feature-chip">
+              {{ chip_collection.title }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <a href="{{ featured_collection.url }}" class="main-list-collections__feature-cta">
+      Shop {{ featured_collection.title }}
+      <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</section>

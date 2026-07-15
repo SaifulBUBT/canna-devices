@@ -1,0 +1,105 @@
+<style>
+  .mai-sec-mhi {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+  }
+  .custom {
+    text-align: center;
+  }
+  .not-b2b-message {
+    margin-top: 0px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #555;
+  }
+  .header__cta--solid {
+    background: linear-gradient(135deg, var(--green-600), var(--green-700));
+    color: #fff;
+    font-family: var(--ff-d);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 12px 30px;
+    border-radius: var(--r-md);
+    transition: 0.25s;
+    box-shadow: var(--sh-green);
+    line-height: 0;
+    border: 1.5px solid var(--green-500);
+    text-decoration: none;
+  }
+  .header__cta--solid:hover {
+    color: var(--green-500);
+    border: 1.5px solid var(--green-500);
+    transform: translateY(-0.1rem);
+    background: #f0fdf4;
+  }
+
+  .b2b-access-card {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 40px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  }
+
+  .b2b-access-card h2 {
+    margin-bottom: 15px;
+  }
+
+  .b2b-actions {
+    margin-bottom: 20px;
+  }
+
+  .b2b-cta-text {
+    font-size: 15px;
+    color: #666;
+    margin-top: 20px;
+  }
+
+  .b2b-link {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--green-600);
+  }
+
+  .b2b-link:hover {
+    text-decoration: underline;
+    color: var(--green-700);
+  }
+</style>
+
+<div class="mai-sec-mhi">
+  <div class="page-width custom">
+    <h2 class="wishlist__title">B2B Access Only</h2>
+
+    {% if customer %}
+      <p class="not-b2b-message">Your account is currently not approved for B2B purchasing.</p>
+
+      <p class="b2b-cta-text">
+        Interested in becoming a B2B customer?
+        <a href="/pages/wholesale-application" class="b2b-link">Click here to apply.</a>
+      </p>
+
+    {% else %}
+      <p class="not-b2b-message">
+        This website is exclusively available to approved wholesale and business customers. Please sign in with your B2B
+        account to continue.
+      </p>
+
+      <div class="b2b-actions">
+        <a href="{{ routes.account_login_url }}" class="header__cta--solid"> Login </a>
+      </div>
+
+      <p class="b2b-cta-text">
+        Want to become a B2B customer?
+        <a href="/pages/wholesale-application" class="b2b-link">Apply for an account.</a>
+      </p>
+    {% endif %}
+  </div>
+</div>

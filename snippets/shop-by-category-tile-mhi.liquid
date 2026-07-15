@@ -1,0 +1,48 @@
+<article id="{{ slide_id }}" class="sbc-tile" role="listitem" {{ block.shopify_attributes }}>
+  {%- if tile_link != blank -%}
+    <a class="sbc-tile__link" href="{{ tile_link }}" aria-label="{{ tile_title | escape }}">
+  {%- else -%}
+    <div class="sbc-tile__link">
+  {%- endif -%}
+  <div class="sbc-tile__icon-wrap" aria-hidden="true">
+    {%- if block.settings.icon_image != blank -%}
+      {{
+        block.settings.icon_image
+        | image_url: width: auto, height: auto, crop: 'center'
+        | image_tag: loading: 'lazy', class: 'sbc-tile__icon-image', alt: tile_title
+      }}
+
+    {%- elsif collection.image != blank -%}
+      {{
+        collection.image
+        | image_url: width: auto, height: auto, crop: 'center'
+        | image_tag: loading: 'lazy', class: 'sbc-tile__icon-image', alt: tile_title
+      }}
+
+    {%- else -%}
+      <img
+        src="{{ 'comming_soon.jpg' | asset_url }}"
+        class="sbc-tile__icon-image"
+        alt="Placeholder image"
+        height="auto"
+        width="auto"
+        loading="lazy"
+      >
+    {%- endif -%}
+
+    <h3 class="sbc-tile__name">
+      <span class="mhi-custom">{{ tile_title | escape }}</span>
+
+      <span class="icon-wrap">
+        {{- 'icon-arrow.svg' | inline_asset_content -}}
+      </span>
+    </h3>
+    <p class="sbc-tile__count">{{ count_text | escape }}</p>
+  </div>
+
+  {%- if tile_link != blank -%}
+    </a>
+  {%- else -%}
+    </div>
+  {%- endif -%}
+</article>
